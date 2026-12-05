@@ -2,6 +2,12 @@
 
 Windows portable live-event collection and historical analytics tool.
 
+## Project background and customization
+
+I came up with the idea for this project after joining the live-streaming industry as a live-stream operator. It began as a spontaneous idea inspired by practical needs encountered on the job, rather than as a general-purpose commercial product.
+
+Every live-streaming team has different workflows and requirements. If you have specific needs of your own, feel free to adapt, extend or modify the source code to suit them, subject to the applicable open-source licenses. Contributions and ideas are welcome.
+
 ## Features
 - Live event collection and local historical storage
 - Cross-session audience analytics and member notification overlays
