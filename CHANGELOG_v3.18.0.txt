@@ -1,0 +1,17 @@
+TikTok LIVE Collector v3.18.0 — Integrated cross-session DB preview (2026-11-16)
+
+ONE PROGRAM / ONE ZIP / ONE LAUNCH:
+- Built from the complete v3.17.1 POST_SESSION_TRIM source tree, without removing its existing capture/treasure/analytics features.
+- RUN_ME.cmd now installs/starts in the extracted folder, not at a hard-coded C: path. First run prepares its portable runtime automatically; internet is needed if dependencies are not cached.
+- Same GUI and same HTTP port/process. New '历史数据库' button opens archive selection, DB path selection, progress, user history and level alert settings.
+- Initial import supports CLEAN, canonical and targeted RAW forensic JSONL/JSONL.GZ files, preserves raw bytes and unknown event data, and keeps immutable file revisions.
+- Subsequent scan skips unchanged files; changed sources are imported as a new revision, then atomically activated. Scanner pauses while collection is active.
+- User history queries use indexed stable platform user IDs, never nickname-as-identity. Known user-level join alerts are opt-in and show prior observed history asynchronously.
+- No system-wide Python/Node install and no permanent PATH modifications.
+
+LIMITATIONS:
+- Historical archive import is intentionally not run while live. During a long initial import, the scanner pauses if live starts and continues after it stops.
+- This is not yet a fully tested 12GB/Windows production release. No authenticated TikTok LIVE session can be exercised here.
+- Source file rewrites currently require a full reread of that file; no true compressed-file append checkpoint.
+- First version does not synthesize accurate spend totals from partial treasure/gift observations, and does not implement robust cross-origin logical event deduplication.
+- The first alert uses known user levels from captured join events. Unknown level historical fallback and cross-source enrichment remain further work.

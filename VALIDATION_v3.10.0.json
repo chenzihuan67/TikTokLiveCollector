@@ -1,0 +1,21 @@
+{
+  "collector_version": "3.10.0",
+  "validated_at": "2026-09-26T10:50:35Z",
+  "status": "offline-qualified-with-moderation-dependency-install-pending-windows",
+  "checks": {
+    "python_compileall": "passed",
+    "dashboard_javascript_syntax": "passed: 4 embedded script blocks checked with Node.js v22.16.0",
+    "node_source_syntax": "passed: all node_sources/*.mjs checked with node --check",
+    "v3_integrity_self_check": "passed: SQLite, deterministic merge/replay, gift accounting, treasure grace/conflicts, source-health invariants",
+    "resilience_regressions": "passed: 9 tests",
+    "moderation_builtin_fallback": "passed: benign Chinese clean; explicit death-wish/threat samples flagged in Chinese, English, Spanish and Arabic; weird benign translation sample left clean",
+    "moderation_gui_static_integration": "passed: comment risk column, row highlighting, moderation revision refresh path and history/live annotation are present; Python and embedded JS syntax pass",
+    "moderation_dependency_api_contract": "verified against current PyPI/project documentation: glin-profanity 3.4.0 Filter/check_profanity; wiqaya 0.2.4 Wiqaya(lang=...)/is_profane; deep-translator 1.11.4 GoogleTranslator",
+    "moderation_dependency_runtime_install": "not executed in this build container because external PyPI DNS/network access is unavailable; Windows BUILD_ONCE installs these dependencies best-effort and does not fail Collector if unavailable",
+    "online_moderation_supplement": "not live-tested here; designed best-effort/no-key and isolated from capture path",
+    "windows_gui_import": "not executable in Linux validation container because existing collector.py imports Windows-only msvcrt; static compilation and JavaScript syntax checks passed",
+    "source_manifest": "passed: all 56 shipped static files (excluding manifest/checksum index themselves) have verified SHA-256 entries"
+  },
+  "live_test": "not performed; requires Windows runtime and an active TikTok LIVE room",
+  "release_invariant": "comment moderation is flag-only and cannot block, hide, delete, mute or ban; moderation failures do not affect capture health"
+}

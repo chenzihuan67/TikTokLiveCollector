@@ -1,0 +1,13 @@
+TikTok LIVE Collector v3.12.1 audit
+
+Observed from user live output on 2026-10-03:
+- Three Portal envelope IDs reached cleanup/display=2 with no positive amount-bearing creation payload.
+- One envelope had a verified amount of 20 and people/headcount 16.
+- v3.12.0 rendered 6 cells against 7 treasure headers, shifting amount/headcount/status into the wrong columns.
+
+Changes:
+- Treasure row now renders exactly 7 cells matching the 7 headers.
+- Business type is rendered independently from amount.
+- Recipient/headcount is moved into expanded detail to avoid confusing it with amount.
+- Direct worker persists full connection traceback in direct_source_manifest.json:last_traceback.
+- Unknown cleanup-only treasure amounts remain unknown; no heuristic guessing.

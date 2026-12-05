@@ -1,0 +1,36 @@
+TikTok LIVE Collector v3.18.3 — Integrated Member Display and Explorer Picker (2026-11-16)
+
+COMPLETE PACKAGE: full Collector based on v3.18.2; not a DB sidecar, no separate installer or service.
+
+ADDED:
+- New 'Member Display' page in existing Chrome UI. It opens one independent,
+  resizable read-only window from a button on that same page; can be dragged to
+  another screen. The member window has its own language setting (JA/ZH/EN),
+  independent of operator GUI language.
+- Adjustable minimum user level, optional fan club threshold and AND/OR logic,
+  optional historical-level fallback (marked historical), previous recorded
+  visit time, prior comments/gift/treasure observations, level badges, first
+  observed event/time, display duration, max cards and display refresh rules.
+- A bound, lightweight in-process member event feed derived from already
+  captured/hydrated CLEAN events, with stable TikTok ID and no nickname-only
+  identity inference. No second TikTok transport, no historical duplication.
+- Member window history enrichment is async and concurrency limited, with
+  short-lived local cache and DB queries returning only recent session summaries.
+- Explorer-style Windows folder picker (IFileOpenDialog + FOS_PICKFOLDERS),
+  with WinForms fallback. DB file path and multiple archive scan directories
+  remain directly editable/pasteable in the original DB manager.
+- Default settings stored under the extracted app's config folder.
+
+SAFETY AND KNOWN LIMITATIONS:
+- Previous recorded activity time is not an inferred departure time.
+- First observed comment/gift/like is shown as first activity, not fabricated entry.
+- Missing user level and incomplete treasure history are kept unknown.
+- The member window's one-per-session alert state lives in the popup memory;
+  closing/reopening the popup starts a new alert window. No extra archival events.
+- This preview has not been run on an actual Windows blank machine, the Windows
+  native dialog, or a live 12GB production dataset in this environment.
+- The POPUP needs a direct button click; browser popup blockers may require
+  allowing localhost. Existing member display stays read-only.
+- Very high event rates may outrun the fixed 640-entry member feed between polls;
+  the collection/archival data path is unaffected, but projection may skip a
+  notice. The feed response marks potential gaps.

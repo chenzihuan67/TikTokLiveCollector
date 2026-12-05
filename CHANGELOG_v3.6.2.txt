@@ -1,0 +1,16 @@
+TikTok LIVE Collector v3.8.0
+
+- Added durable per-session connection_events.jsonl lifecycle logging for primary,
+  anonymous, DIRECT, Node Connector, Browser DOM and TikFinity sources.
+- DIRECT/PirateTok ttwid challenge failures are now optional by default and no
+  longer downgrade a usable AUTH/ANON + Node Connector session.
+- Added migration of v3.5 source policy files that incorrectly marked DIRECT required.
+- Browser DOM observer now discovers existing CDP pages and can launch an isolated
+  Edge profile with remote debugging when no page is available.
+- Auxiliary source health now follows source policy; required Node Connector is not
+  displayed as optional, while Browser/TikFinity absence remains non-fatal.
+- Preserved the proven AUTH/ANON, Canonical store, exact evidence dedupe and Node
+  Connector treasure amount path. No claim is made that TikTok IP challenges can
+  always be bypassed.
+
+- This build does not claim six-source qualification; use connection_events.jsonl to verify all-source test runs.

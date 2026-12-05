@@ -1,0 +1,11 @@
+TikTok LIVE Collector v3.21.1 — Windows embeddable Python startup fix
+
+基线：v3.21.0 User 360 全功能包。没有修改采集线路、OBS、历史库结构或直播设置。
+
+修复：
+- 修复 v3.21.0 在原生 Windows 的 Python 3.12.10 embeddable 环境中导入 audience_analytics 时，ZoneInfo("Asia/Tokyo") 缺少 IANA tzdata，导致旧版 lifecycle regression (07c) 在启动前报错的问题。日本时间改为 UTC+9 固定时区，无需安装新依赖。
+- BUILD_ONCE.ps1 的必选测试失败时，现在在控制台显示最后 80 行 stderr，并输出具体 stdout/stderr 文件路径，方便诊断其它意外故障。
+- 安装时额外执行 User 360 专项回归测试；增加无系统时区数据库模拟测试。
+- 全量更新版本号、完整性文件清单和 SHA256 校验。
+
+Windows 物理机与完整12GB归档未在本环境实测。如仍有失败，请提供 _cache\step_logs\07c_lifecycle_v317_stderr.log 的内容。

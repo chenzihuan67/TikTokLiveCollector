@@ -1,0 +1,12 @@
+TikTok LIVE Collector v3.15.2 audit
+
+Purpose: reduce operator/live-stream testing by catching integration errors offline before release.
+
+Confirmed fixes:
+1. tiktok-live-connector 2.5.0 authenticated session now uses documented cookie bundle: {type: cookie, value: {sessionId, ttTargetIdc}}.
+2. Connector ControlEvent.RAW_DATA is observed; WebcastEnvelopeMessage bytes are decoded by an independent stable-field protobuf parser before third-party message-event handling.
+3. ControlEvent.DECODED_DATA Envelope observations are also accepted.
+4. Browser DOM/Edge observer remains disabled by default.
+5. Optional-source failures remain isolated from AUTH/ANON core capture.
+
+Qualification: static/fixture/offline regression passed in Linux sandbox. A real TikTok WebSocket handshake and Windows PowerShell runtime installation cannot be fully reproduced in this sandbox, so live upstream delivery remains an external condition rather than a claimed test result.

@@ -1,0 +1,32 @@
+{
+  "collector_version": "3.17.1",
+  "schema_version": "4.0",
+  "validated_at": "2026-10-10",
+  "scope": "post-session storage trim plus inherited v3.17 lifecycle/treasure/concurrency behavior",
+  "results": {
+    "python_compile_all": "PASS",
+    "lifecycle_regressions": "16/16 PASS",
+    "resilience_regressions": "9/9 PASS",
+    "parallel_treasure": "PASS",
+    "treasure_forensics": "PASS",
+    "legacy_portal": "PASS",
+    "temporal_treasure": "PASS",
+    "v3_self_check": "PASS",
+    "node_syntax": "PASS",
+    "node_self_test": "PASS",
+    "node_manifest_fault_injection": "PASS",
+    "embedded_gui_javascript_syntax": "PASS"
+  },
+  "post_session_trim_test": {
+    "synthetic": "PASS: full raw removed; CLEAN, SQLite and targeted treasure evidence retained",
+    "real_corpus": "2026-10-09 session replay",
+    "discarded_full_raw_bytes": 204730750,
+    "discard_failures": 0,
+    "resulting_session_file_bytes": 93226760,
+    "resulting_zip_bytes": 22113898,
+    "retained_targeted_treasure": true,
+    "retained_canonical_clean_sqlite": true
+  },
+  "override": "Set TLC_KEEP_FULL_RAW=1 before launch to retain full raw after session finalization.",
+  "boundary": "Current TikTok upstream behavior still requires real LIVE qualification; offline tests do not prove that missing treasure amount frames will be delivered."
+}

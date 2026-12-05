@@ -1,0 +1,10 @@
+TikTok LIVE Collector v3.19.7 — Smooth VIP stack / single card per viewer
+
+- Live display uses one stable card per TikTok user ID. Later events update the existing card and extend its lifetime by default.
+- Multiple arrival events from the same person never multiply simultaneous cards. Re-entry after expiry may show a fresh card. Duplicate message IDs remain suppressed.
+- Default top-first ordering: newly activated/refreshed cards at the top; nearest-expiring cards at the bottom.
+- Smooth slide-in, subtle spring entry, automatic glide/reorder and fade-out in existing Windows per-pixel-alpha window.
+- Three compact card themes: studio dark (default), minimal neutral, subtle purple. No added global dependencies.
+- New preview mode: one test user triggers join/comment/gift/like/second join; stays one card.
+- Historical reads are still read-only; no duplicated event archives.
+- Linux automated tests cannot guarantee Windows GDI typography, alpha or motion performance; verify on Windows outside live sessions.

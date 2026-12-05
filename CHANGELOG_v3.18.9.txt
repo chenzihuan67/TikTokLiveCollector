@@ -1,0 +1,12 @@
+TikTok LIVE Collector v3.18.9 - Member-screen automatic scrolling
+
+- Member display now animates incoming and outgoing cards and scrolls existing cards without rebuilding them every refresh.
+- Choose up/down, animation duration (120-2000ms), gap, and concurrent visible card count in the original Chrome settings page.
+- Add up to eight user-level thresholds and custom hold seconds (2-120). Default >=40:24s, >=35:18s, >=25:12s.
+- Each qualifying actual entrance becomes an independently queued notice; same-message repeats are still de-duplicated.
+- New arrivals queue if the screen is full. Height-aware admission avoids clipping readable alerts prematurely.
+- Six-viewer automatic scrolling test uses only local synthetic UI samples and never writes live or historical events.
+- A viewer's unrelated likes/comments still update live identity and history-cache activity, but no longer extend the projected alert forever by default. The option remains available.
+- All previous capture, historical index, treasure, gift-catalog and portable deployment files remain included.
+
+Limits: Still requires real Windows desktop testing; this release changes scrolling within the existing Chrome projection, not the OS-native per-pixel transparent-window host. Desktop transparency is NOT claimed as solved.

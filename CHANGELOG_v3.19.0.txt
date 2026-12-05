@@ -1,0 +1,14 @@
+TikTok LIVE Collector v3.19.0 — true transparent native member window (preview)
+
+- The member-facing display is no longer an ordinary Chrome popup.
+- Win32 UpdateLayeredWindow provides per-pixel transparent background with independently opaque text, directly over the desktop. No global opacity hack.
+- A single portable Pillow wheel is installed into the existing embedded Python runtime. No new application, second UI, global install or service.
+- Original Chrome operator settings, historical VIP classification, verified-join filtering, repeat entries, independent languages, timed scrolling queue, and synthetic 6-viewer test are retained.
+- The original member_window.html operates as an invisible engine iframe in the same operator page. It passes only a bounded in-memory view snapshot to the lightweight native child; nothing is written into current/historical capture archives.
+- Native window can be moved by dragging a visible card and resized using edges or width/height settings in the operator GUI.
+- The page now offers Open transparent display and Close display. Empty/idle state is 100% transparent; background 0%, text 100% works as expected.
+- Renderer waits for source snapshots, draws only when content/layout changes or motion occurs, and clears stale cards when the operator page stops reporting.
+- Native startup failure is logged to logs/member_native_startup_error.log.
+- Original Collector acquisition paths are unchanged.
+
+Limitations: this build environment is Linux. The actual Win32 layered window, multi-monitor drag/resize and blank Windows installation cannot be field-tested here. This is a genuine native implementation but should be validated on Windows before live use.

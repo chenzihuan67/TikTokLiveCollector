@@ -1,0 +1,23 @@
+TikTok LIVE Collector v3.12.0 AUDIT
+
+Scope
+- Preserve v3.11 treasure wire semantics and forensic capture.
+- Fix live GUI staleness when late source evidence updates a treasure entity after the GUI has already tailed the old projection row.
+- Add timed-gift per-gift total quantity ranking.
+
+Observed 2026-10-03 session evidence
+- WebcastEnvelopeMessage was present on authenticated and anonymous streams.
+- EnvelopeID [redacted historical ID] carried diamondCount=20 on the sent/create lifecycle.
+- Later cleanup frames reused the same EnvelopeID with no positive amount.
+- session.db entity state correctly retained amount_known=true, amount_coins=20.
+
+v3.12 change
+- /api/treasures reconciles append-only GUI rows against current SQLite treasure entities.
+- Late enrichment is visible without restarting or manually rereading the rebuilt canonical file.
+- If an entity exists but its projection row was missed during rebuild, a presentation-only row is emitted.
+- Timed gift dropdown adds per-gift total quantity descending, with value as tie breaker.
+
+Safety/integrity
+- No generic protobuf integer is promoted to treasure amount.
+- Positive amount still requires mapped treasure evidence.
+- Conflicting positive amounts remain explicit.

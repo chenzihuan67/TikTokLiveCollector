@@ -1,0 +1,63 @@
+TikTok LIVE Collector v3.12.0 - third-party notices
+
+TikTokLive 6.6.6
+Used by the authenticated/anonymous Python routes. Collector ships a pinned, patched
+wheel whose SHA-256 is verified by BUILD_ONCE.ps1. The patch preserves raw websocket
+messages before typed event parsing for diagnostics. Upstream licensing remains that of
+TikTokLive.
+
+TikTokLiveProto 0.2.0
+Pinned for compatibility with the patched TikTokLive 6.6.6 transport. Collector also
+contains its own dependency-free, schema-light Envelope forensic decoder for historical
+replay and parser-failure diagnostics.
+
+PirateTok live-py 0.2.0
+Project: https://github.com/PirateTok/live-py
+License: BSD Zero Clause License (0BSD)
+Usage: complete upstream Python package installed into an isolated version-local site
+and executed by collector_direct.py as an OPTIONAL direct-WSS observer. Its failure does
+not downgrade the required AUTH/ANON capture routes.
+
+TikFinity Events API adapter
+The Collector contains only its own adapter for the documented localhost WebSocket
+endpoint (127.0.0.1:21213). TikFinity itself is NOT bundled. If TikFinity Desktop is not
+present, this AUTO/optional source remains unavailable without affecting core health.
+
+Retired integrations
+TikTok-Live-Connector / PirateTok live-js / Browser DOM observer are NOT installed or
+launched by v3.12.0. Historical code/data readers may still recognize their old source
+names so sessions from earlier versions remain readable.
+
+GLIN Profanity 3.4.0
+Project: https://github.com/glincker/glin-profanity
+Package: glin-profanity
+License: MIT
+Usage: optional-at-runtime multilingual profanity/obfuscation detector for comment risk
+flagging. ML extras are not installed or used by Collector.
+
+Wiqaya 0.2.4
+Package: wiqaya
+License: MIT
+Usage: optional-at-runtime multilingual dictionary profanity detector.
+
+deep-translator 1.11.4
+Project: https://github.com/nidhaloff/deep-translator
+Package: deep-translator
+License: MIT
+Usage: optional best-effort Google web translation helper for some locally-unflagged
+foreign-language comments. No Google Cloud API key is configured.
+
+PurgoMalum public web service
+Service: https://www.purgomalum.com/
+Usage: optional no-key REST second opinion on translated English text. Request failure
+never blocks Collector startup/capture.
+
+Pillow 11.3.0 (Python Imaging Library fork): HPND open-source license.
+Project and license: https://github.com/python-pillow/Pillow/blob/main/LICENSE
+Installed only in the private _runtime folder; not globally.
+
+2026-11-24 public packaging update: TikTokLive editable source and original license are
+in vendor/tiktoklive-source; rebuild instructions in vendor/SOURCE_NOTICE.md.
+Optional Node packages are declared in node_sources/package.json and downloaded
+by PREPARE_NODE_SOURCES.ps1; they are not bundled. Historical notices above
+describe earlier versions, not a complete transitive dependency audit.

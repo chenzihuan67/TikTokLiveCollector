@@ -1,0 +1,46 @@
+AUDIT — TikTok LIVE Collector v3.17.0
+Date: 2026-10-10
+Scope: v3.16.0 -> v3.17.0 lifecycle/concurrency/treasure hardening
+
+Observed production failures addressed
+- v3.16 stopped UI could coexist with connected/reconnecting sidecars.
+- v3.16 anonymous worker restarted after live_ended/UserOffline.
+- direct/aux sources could be launched before real room_id was known.
+- treasure entity database key included room_id, splitting one envelope into blank-room and real-room rows.
+- shared .tmp manifest writes hit Windows sharing/replace failures; direct recorded 16 handler errors in the 2026-10-09 session, shadow manifest writes also showed failures.
+- both Node Connector routes made 421 reconnects each with zero events despite deterministic Business-plan failure.
+- TikFinity made 210 reconnects with zero events when localhost endpoint was unavailable.
+- 1334 exact-1000 forensic candidates were dominated by priorityScore/duration and other non-treasure values.
+
+Design invariants
+- STOPPED => no intended active collector/sidecar reconnect loop.
+- WAITING_NEXT => no heavy WebSocket sidecar/session; only HTTP LIVE probing.
+- New session auto-start requires live=true AND nonempty room_id AND room_id not in previous session room set.
+- LIVE_ENDED is terminal for that finished room.
+- Treasure entity identity is unique by envelope_id within a session, independent of missing room_id on a source observation.
+- Unknown treasure amount stays unknown; cleanup zero/missing values never overwrite prior positive amount.
+- Optional-source permanent unavailability cannot make the core AUTH/ANON collector repeatedly churn.
+- Diagnostic manifest write failure cannot turn a successfully decoded event into a handler failure.
+
+Regression results
+- test_lifecycle_v317.py: 15/15 PASS.
+- test_resilience.py: 9/9 PASS.
+- test_parallel_treasure_v316.py: PASS.
+- test_treasure_forensics.py: PASS.
+- test_treasure_legacy_portal.py: PASS.
+- test_treasure_temporal_v314.py: PASS.
+- node collector self-test: PASS.
+- node EPERM manifest-fault injection: PASS.
+- self_check_v3.py: PASS (SQLite quick/integrity, coverage, revisions, transactions, compaction, direct amount and conflict/grace cases).
+- Python py_compile: PASS.
+- node --check for both Node source scripts: PASS.
+- embedded GUI JavaScript extraction + node --check: PASS.
+
+Real replay evidence
+Old DB rows (treasure_box): 9, unique IDs: 5.
+New merger result: 5 entities. All five converge on room_id [redacted historical ID].
+Envelope [redacted historical ID] retains amount=20, amount_known=true, observed lifecycles create/sent/cleanup, sources authenticated/anonymous/direct.
+1000 forensic old corpus: 1334 total -> high=0, context=4, low=1330. This is expected: the captured 1000 values do not contain high-confidence treasure amount proof under the stricter rule.
+
+Qualification statement
+OFFLINE/STATIC/REAL-CORPUS-REPLAY QUALIFIED. NOT YET CURRENT-LIVE/WINDOWS-RUNTIME QUALIFIED.

@@ -1,0 +1,22 @@
+TikTok LIVE Collector v3.18.6 | Integrated Japanese gift aliases and VIP monitor
+
+Gift catalogue:
+- Primary gift index remains TikTok gift/list. Existing gift IDs, values and images are never replaced with names from an unrelated list.
+- Japanese enrichment 1: a separately scoped TikTok Japan locale gift/list request with explicit app_language=ja, webcast_language=ja, browser_language=ja-JP, region=JP, priority_region=JP, tz_name=Asia/Tokyo. Only actual Japanese-character labels with exact stable gift_id and matching price may be accepted.
+- Japanese enrichment 2: FANATOMY Japanese gift reference (https://fanatomy.jp/gifts) including Japanese and English names and coin count. Maps only when (English name, coin amount) uniquely identifies a TikTok gift. Third-party site is not claimed to be official TikTok language metadata.
+- Japanese enrichment 3: a small bundled provenance-labeled community JA/EN/coins list. Works without community network, but cannot fill the entire 797 item index or magically translate names.
+- Confidence priority: explicit manual > confirmed existing high-confidence and TikTok Japan localized aliases > bundled legacy confirmed aliases > unique community match > reviewed community seed > uncertain legacy.
+- Failed source fetches never silently replace the existing full gift index or already recognized names. Status now distinguishes total Japanese aliases (including community sources) from verified official labels and shows enrichment source matches.
+- Price unknown never becomes zero; a Japanese alias has provenance, not blanket verification.
+
+Member VIP display:
+- Integrated VIP historical categories and query settings into existing member GUI: minimum user level, long absence days, frequency window, minimum sessions, category switches, history query timeout and failure policy, show category / frequency / historical comment.
+- Cross-session profile query is read-only and excludes the current live room; last seen means last observed activity, never inferred departure.
+- Default card trigger is a join; genuine repeat joins are allowed and broadcast duplicates coalesced by platform message ID (or a short fallback window).
+- History query is completed before member-facing card display; if history unavailable, do not mislabel unrecorded. By default suppress member card on error; configurable show-unavailable fallback with accurate trigger event.
+- Member UI language, size, scale independent of operator UI. Live activity not configured as a trigger still refreshes visible cards and user cache.
+- No historical data is ever duplicated into today’s event archive by browsing, prefetch or popup display.
+
+Tests:
+- Local Python unit tests, offline self_check, HTML embedded JS node --check, browser logic VM test, SHA256 manifest verification.
+- Not yet run: actual Windows GUI selection/Chrome first run, actual JP TikTok requests, real FANATOMY live rendering behavior, full 12 GB performance stress test. Those remain user-environment acceptance items.

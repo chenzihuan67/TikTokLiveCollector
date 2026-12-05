@@ -1,0 +1,7 @@
+TikTok LIVE Collector v3.15.2
+
+- Fixed tiktok-live-connector 2.5.0 authenticated session: raw Cookie header is now converted to the documented session.cookie bundle with sessionId + ttTargetIdc.
+- Added ControlEvent.RAW_DATA capture for WebcastEnvelopeMessage and a dependency-free stable-field protobuf decoder to rescue envelopeId/businessType/diamondCount/peopleCount/display before third-party event decoding.
+- Added ControlEvent.DECODED_DATA Envelope observation as a second decoded path.
+- Browser DOM / Edge remains disabled by default.
+- Python runtime remains 3.12.10.

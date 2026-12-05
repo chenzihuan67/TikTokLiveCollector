@@ -1,0 +1,63 @@
+TikTok LIVE Collector v3.12.0 — Release Audit
+Date: 2026-10-03
+Scope: treasure-box correctness, evidence capture, multi-source merge, source retirement, one-click release tree
+
+1. ROOT CAUSE / FIELD EVIDENCE
+- Replayed four real field sessions from 2026-09-27 and 2026-09-30.
+- 09/27 short: no Envelope, 200 GiftPanelUpdate excluded.
+- 09/27 main: exactly one Portal Envelope cleanup, no positive diamondCount, 279 GiftPanelUpdate excluded.
+- 09/30 short: no Envelope, 6 GiftPanelUpdate excluded.
+- 09/30 main: exactly one Portal Envelope cleanup, no positive diamondCount, 304 GiftPanelUpdate excluded.
+- Therefore the repeated failure includes an upstream lifecycle gap; a parser cannot reconstruct a missing creation amount byte-for-byte.
+
+2. MONETARY SEMANTICS
+PASS — WebcastEnvelopeMessage EnvelopeInfo field #5 is the amount (diamondCount).
+PASS — field #6 is peopleCount/headcount only.
+PASS — removed diamondCount + peopleCount arithmetic from main decoder and cross-method recovery.
+PASS — promotion/people-only observations cannot mark amount as known.
+PASS — unknown/default zero remains unknown; no synthetic 0-coin box.
+PASS — explicit positive amount survives same-ID cleanup with evidence provenance.
+PASS — conflicting positive amounts block cleanup correlation and remain conflicts.
+
+3. FORENSIC / REPLAY LAYER
+PASS — dependency-free schema-light treasure_forensics.py.
+PASS — treasure_replay.py supports raw wire_messages and compacted evidence payload/observation stores.
+PASS — GiftPanelUpdate is explicitly non-treasure.
+PASS — named unknown treasure methods save exact payload plus bounded field profile; generic integers never become amount.
+PASS — cleanup without amount captures a bounded 180-second method/evidence context snapshot.
+PASS — diagnostic_bundle_v3.py auto-generates treasure_diagnosis.json.
+
+4. CANONICAL / ENTITY INVARIANTS
+PASS — positive supplemental evidence enriches an implicit/default zero from preferred source.
+PASS — later amount-less cleanup does not erase entity amount.
+PASS — positive-vs-positive disagreement remains a critical conflict.
+PASS — terminal missing amount uses an 8-second cross-source grace before raising incident.
+PASS — optional source failure does not downgrade required-source health.
+
+5. SOURCE POLICY
+PASS — active sources: authenticated, anonymous, direct, tikfinity.
+PASS — PirateTok direct and TikFinity are optional.
+PASS — TikTok-Live-Connector Node and Browser DOM active launchers/installers removed.
+PASS — schema<4 source_policy is normalized and retired source rows removed.
+PASS — historical source names remain readable in merge/evidence code for old sessions.
+
+6. TRANSPORT COMPATIBILITY
+PASS — patched TikTokLive 6.6.6 wheel retained unchanged.
+SHA-256: ac70492fd87f4de9971a4323f14da2b6cc720243b200c6ad2edd9e87b30a5480
+Reason: this wheel carries the field-proven pre-parse raw websocket evidence hook.
+NOTE — upstream 7.x migration intentionally deferred until this evidence hook is ported and replay-qualified.
+
+7. RELEASE VALIDATION
+PASS — 29 Python files py_compile with zero errors.
+PASS — 4 embedded GUI JavaScript chunks pass Node 22 --check.
+PASS — test_treasure_forensics.py.
+PASS — self_check_v3.py.
+PASS — test_resilience.py: 9/9.
+PASS — diagnostic ZIP integrity; treasure_diagnosis present with cleanup_only_upstream_gap verdict.
+PASS — static gates for dangerous treasure arithmetic, retired launchers, source set and wheel hash.
+PASS — field replay through both raw and compacted evidence paths.
+
+8. LIMITATIONS / HONEST FAILURE MODE
+- If TikTok does not deliver the creation/amount frame to AUTH, ANON, DIRECT or a local supplemental source, v3.11 cannot infer the true amount and intentionally reports upstream gap.
+- Current build host is Linux, so Windows PowerShell/DPAPI/GUI process launch is not executed here. The PowerShell launch/build structure is inherited from the working v3.10 tree and statically audited; first Windows run still performs its own integrity/self-check gates.
+- TikTok is an undocumented/changing upstream; live field verification remains necessary for whether a particular room/account receives creation frames.

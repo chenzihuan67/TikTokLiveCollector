@@ -1,0 +1,28 @@
+TikTok LIVE Collector v3.20.5 — Entry-trigger caption consistency (2026-11-18)
+
+Problem confirmed in v3.20.4 member_native_runtime._refresh_existing():
+After an enabled join created a card, ANY later identifiable event (comment/like/gift etc.)
+overwrote the displayed event caption and event_kind even when its trigger checkbox was off.
+This also rewrote the bounded display journal and could reorder cards.
+
+Fixes:
+- The enabled event kinds govern BOTH creation and displayed action updates.
+- A disabled follow-up activity may enrich known viewer metadata and extend the existing
+  card lifetime only when refresh_on_activity is enabled, without changing its trigger,
+  event line, sort order, or history-journal event_kind.
+- Keep the original card-creation event so disabling a previously enabled event type
+  can restore the original join label on a currently shown join card.
+- When history is still pending, disabled events never replace the queued join.
+- An actually enabled new event updates the ONE existing card; repeat real joins still
+  show the correct join count. Synthetic all-trigger preview mode is unchanged.
+- User settings and source compatibility preserved; collector acquisition, DB import,
+  archive paths, and Win32 drawing code not modified.
+
+Verification:
+- New test_member_trigger_caption_v325.py covers seven disabled event types, pre-history
+  races, enabled/disabled toggle, journal consistency, lifetime extension and no-refresh.
+- Existing old test expectations now reflect the intended documented setting semantics.
+- One-click release integrity is checked against the actual final ZIP and extracted folder.
+- No real Windows/PowerShell/streaming run performed in this environment.
+- Historical presentation-journal rows recorded under older versions are not rewritten:
+  without original trigger evidence they cannot be reclassified reliably.

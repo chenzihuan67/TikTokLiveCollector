@@ -1,0 +1,5 @@
+v3.15.2 release correction
+PASS - Browser DOM default enabled = false.
+PASS - policy schema migration from <=5 forces Browser DOM off.
+PASS - Browser DOM launcher remains present for manual opt-in only.
+PASS - Python runtime reference remains 3.12.10.

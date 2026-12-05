@@ -1,0 +1,9 @@
+{
+  "collector_version": "3.12.1",
+  "date": "2026-10-03",
+  "pytest": "9 passed",
+  "treasure_table_columns": 7,
+  "direct_traceback_capture": true,
+  "unknown_amount_policy": "conservative-no-guess",
+  "live_windows_verification": "pending next field run"
+}

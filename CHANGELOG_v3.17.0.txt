@@ -1,0 +1,33 @@
+TikTok LIVE Collector v3.17.0 — Lifecycle Hardening / Next-LIVE Handoff
+Release date: 2026-10-10
+
+Major changes
+1. Stop lifecycle split into two operator choices:
+   - full: save and fully stop every collector/sidecar/reconnect/watchdog.
+   - wait_next: save and close current LIVE, then run a low-frequency HTTP-only watcher. A different new room_id creates a fresh session.
+2. Natural live_ended is terminal for the finished room. It no longer causes anonymous UserOffline restart loops or direct sidecar reconnect/replay loops.
+3. Sidecars no longer start from _primary_connected(None). Direct/aux launch waits for a real primary room_id.
+4. Treasure identity is envelope_id-centric. Blank-room direct observations and real-room AUTH/ANON observations merge into one entity; actual observed room_ids remain in entity state.
+5. Windows manifest/status writes use unique per-write temp paths plus bounded os.replace retry. Manifest write failure is diagnostic and does not fail the business event handler.
+6. Permanent optional-source failures are circuit-broken for the current session:
+   - Node SignatureMissingTokensError / Business plan required -> UNAVAILABLE.
+   - known PirateTok JS ttwid/bootstrap/blocked failure -> UNAVAILABLE.
+   - unavailable TikFinity localhost -> three short probes, then UNAVAILABLE.
+7. Node no-decoded-event reconnect threshold relaxed from 120s to 600s to reduce quiet-room false reconnects.
+8. PirateTok exact-1000 forensics are confidence ranked. High confidence requires treasure/Envelope context plus money-shaped path; generic 1000 fields are sampled/suppressed. Normal 1000-diamond gifts are not treasure-high-confidence.
+9. GUI understands waiting_next, starting_next, ended and unavailable states. Waiting can always be cancelled by full stop. After a natural end, the operator can still choose wait-next using the preserved last room identity.
+10. v3.16 AUTH/ANON gift capture semantics are intentionally preserved.
+
+Real 2026-10-09 replay
+- Old treasure entity rows: 9
+- Unique EnvelopeID: 5
+- v3.17 replay entities: 5
+- Known amount Envelope [redacted historical ID]: amount 20 retained; create/sent/cleanup all retained; three sources merged.
+- Other 4 cleanup-only entities remain unknown, never coerced to zero.
+- Old exact-1000 candidates: 1334 -> 0 high / 4 context / 1330 low under v3.17 rules.
+- Yesterday stable gift invariant retained as reference: AUTH 668 / 112420 and ANON 668 / 112420; strong-ID match ratio 99.948744%.
+
+Known boundary
+- This release does not claim to recover amounts that were never delivered in the captured payloads. The four cleanup-only 2026-10-09 boxes remain amount_unknown until a source actually observes amount evidence.
+- Japanese gift names remain evidence-driven; missing upstream Japanese names are not guessed.
+- Windows PowerShell install/runtime and current TikTok upstream behavior still require the next real Windows/LIVE run; offline/static/replay qualification is complete.

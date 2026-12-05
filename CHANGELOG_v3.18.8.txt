@@ -1,0 +1,12 @@
+TikTok LIVE Collector v3.18.8 - Plain-language member display
+
+- Member popup uses complete, natural sentences instead of bare DB labels such as "历史出现: 10 · 最近30天: 7".
+- All three member-screen languages are updated independently (Chinese, Japanese, English).
+- Last-seen observation, approximate elapsed time and prior-stream interaction counts are clarified.
+- Previous stream counts represent distinct imported streams, not an invented total number of actual visits.
+- Missing interaction counts remain unknown, never represented as zero.
+- The member alert header/subtitle and empty/history-failure cases now avoid developer jargon.
+- Test-preview default nickname follows the member window language when the name input is blank.
+- All capture, archive, DB, trigger, opacity and portable-launch logic retained from v3.18.7.
+
+Validation: embedded JavaScript syntax, localized output, missing-history output, escaping; existing Python regression and offline self-check. Windows live test still required.

@@ -1,0 +1,36 @@
+TikTok LIVE Collector v3.10.0 release audit
+
+Scope: multilingual comment risk flagging added on top of the v3.9.0 capture tree.
+
+Moderation architecture:
+- Flag-only. No automatic delete/hide/mute/block/ban action exists in the module.
+- The moderation engine is called from GUI/history projection, not from TikTok receive/parse/write paths.
+- Local stack: GLIN Profanity 3.4.0 + Wiqaya 0.2.4 + conservative Collector phrase rules.
+- No LLM or model inference is required. GLIN ML extras are intentionally not installed.
+- Optional background supplement: deep-translator Google web translation, then translated rules
+  and PurgoMalum. No API key, cloud project, billing account or user registration is required.
+- Online helper failures are ignored. TLC_MODERATION_ONLINE=0 disables all remote supplements.
+- Third-party moderation package installation is best-effort; failure cannot abort BUILD_ONCE.
+- The built-in phrase rules remain available when all moderation packages are absent.
+
+False-positive containment:
+- One classic engine hit is marked CHECK/medium, not treated as a high-confidence verdict.
+- Explicit threat/death-wish phrase rules or multiple independent signals produce HIGH.
+- Arabic divine/religious words are not flagged alone; an explicit death/harm construction is required.
+- The UI preserves sources/matches/rules in the hover detail so bad libraries can later be down-ranked.
+
+Performance containment:
+- Local results are cached (bounded LRU-style cache).
+- Remote work uses one daemon queue and never blocks GUI/capture.
+- Clean background translations do not force table re-render; only newly discovered risk changes the
+  moderation revision shown to the GUI.
+
+Existing v3 invariants retained:
+- Optional sources cannot make the primary capture unhealthy.
+- Session cookies are not written to event exports/manifests.
+- Treasure amounts require protocol-backed positive evidence.
+- Conflicting positive treasure amounts remain visible.
+- Historical event files are not rewritten by moderation; history is annotated in-memory/read-only.
+
+Qualification: offline static/regression checks passed. Real Windows/TikTok LIVE validation and
+first-run installation of the optional moderation packages remain environment-dependent.

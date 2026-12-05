@@ -1,0 +1,34 @@
+TikTok LIVE Collector v3.20.6 — Cross-monitor geometry and scaling stability
+
+Based on the COMPLETE v3.20.5 release. No collector, source adapters, live
+processing, history DB or reminder trigger logic rewritten.
+
+BUG FIX
+1. Explicit Per-Monitor V2 DPI transition handlers WM_GETDPISCALEDSIZE and
+   WM_DPICHANGED. Move across a 100%/125%/150% Windows DPI boundary without
+   accepting an automatic width/height change or changing font scale.
+2. A plain window MOVE persists x/y but never POSTs window_width/window_height
+   or display_scale into the operator settings. User-initiated border drag via
+   WM_SIZING retains the old resize behavior.
+3. If the OS unexpectedly changes window dimensions during a pure MOVE,
+   restore the beginning-of-drag dimensions on mouse-up.
+4. Added deterministic multi-monitor size invariance tests, back-and-forth
+   DPI transitions and real-resize separation.
+
+INTENDED BEHAVIOR
+- Moving a window keeps its physical-pixel width/height, text pixel sizes,
+  selected resize mode and saved display_scale. It never switches layout.
+- Dragging the edges/corners intentionally changes dimensions; proportional
+  mode also changes display_scale, frame mode does not.
+- Mixed-DPI monitors can have different apparent physical density. This
+  change promises NOT TO CHANGE SAVED PIXEL SCALING ON MOVE, rather than
+  independently matching physical centimeters across different displays.
+
+VALIDATION STATUS
+- Linux/Python regression, static archive integrity and final extracted ZIP
+  verification performed by release script; refer to RELEASE_TEST_v3.20.6.txt.
+- Windows PMv2 WM_DPICHANGED, Win32 native drag and full live-capture under
+  OBS on mixed DPI monitors are UNVERIFIED on physical hardware.
+- Previously corrupted user-saved settings cannot be accurately reverted
+  automatically: restore intended window_width/height/display_scale manually
+  if already overwritten.

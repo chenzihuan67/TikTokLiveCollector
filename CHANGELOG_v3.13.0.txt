@@ -1,0 +1,11 @@
+TikTok LIVE Collector v3.13.0
+
+- Added dedicated 1000-coin treasure diagnostics.
+- A mapped Envelope diamondCount of exactly 1000 is marked amount_exact_1000=true; >1000 is marked over_1000.
+- Confirmed 1000+ treasure amounts write treasure_amount_milestone_confirmed evidence with lifecycle/display/presence/delta fields.
+- Every TreasureBoxID now records the source-observed lifecycle snapshot and a before/after field delta before correlation fills missing fields.
+- Cleanup/orphan forensic snapshots scan a bounded recent all-method window for exact integer/text value 1000 and preserve method, msg_id, payload hash and protobuf path as diagnostic-only candidates.
+- Generic 1000 candidates are NEVER promoted into treasure amount; only mapped protocol amount evidence can do that.
+- Offline treasure_replay.py now reports confirmed_1000_envelopes separately from target_1000_candidates_all_methods.
+- Treasure GUI adds a 1000+ badge only when the confirmed displayed amount is >=1000.
+- All v3.12.1 table alignment, entity reconciliation, direct traceback capture and timed-gift quantity sorting are retained.

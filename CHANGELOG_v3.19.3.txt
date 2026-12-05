@@ -1,0 +1,7 @@
+TikTok LIVE Collector v3.19.3
+
+FIXED: Clicking Open transparent member window failed with Cannot read properties of null (reading type).
+CAUSE: The old idle_window_opacity and active_window_opacity controls were removed from the native window settings UI, but the form serializer still tried to read them as HTML elements.
+FIX: Remove obsolete DOM mappings; skip non-existent optional fields safely. Backend keeps backward-compatible values without resetting saved settings.
+TESTING: Verify save settings, open window and simulated preview are called from the actual member panel in Chromium, in addition to Python regressions. Native Win32 desktop behavior still requires a physical Windows test.
+DATA: No schema or event-archive changes. A new ZIP is the full Collector, not a patch.

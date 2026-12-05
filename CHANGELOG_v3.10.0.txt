@@ -1,0 +1,28 @@
+TikTok LIVE Collector v3.10.0 — 2026-09-26
+
+COMMENT MODERATION
+- Added flag-only multilingual comment moderation. No automatic mute/block/delete/ban.
+- Added moderation_engine.py as an independent black box outside the TikTok receive path.
+- Local signals: GLIN Profanity 3.4.0, Wiqaya 0.2.4, and explicit Collector phrase rules.
+- GLIN ML extras are intentionally not installed; this release uses its classic/offline core only.
+- Added explicit death-wish / threat patterns for English, Chinese/Japanese, Spanish, Arabic, and Cyrillic text.
+- Arabic rule does not flag Allah/الله by itself; it requires a death/harm construction.
+- Added optional no-account network supplement: deep-translator Google web translation + PurgoMalum.
+- Network work runs on a daemon queue and never blocks GUI/capture. Failures are ignored.
+- TLC_MODERATION_ONLINE=0 disables all online supplements.
+
+GUI
+- Comment detail now has a risk column.
+- HIGH flags are red; weaker/single-engine flags are orange.
+- Hover tooltip exposes labels, source engines, matched words/rules, and optional translation.
+- Flagged comment rows are lightly highlighted.
+- History sessions are re-evaluated read-only when opened; archived event files are not rewritten.
+
+BUILD / FAILURE POLICY
+- BUILD_ONCE best-effort installs glin-profanity==3.4.0, wiqaya==0.2.4, deep-translator==1.11.4.
+- Failure to install moderation packages does not fail the Collector runtime setup.
+- Built-in phrase rules remain available as the final fallback.
+- Existing capture health does not depend on moderation status.
+
+UNCHANGED
+- TikTok capture, gift, treasure, V3 merge/integrity, authenticated/anonymous source policy, and history storage contracts are unchanged.

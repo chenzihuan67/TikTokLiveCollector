@@ -1,0 +1,25 @@
+# Runtime and private data
+_runtime/
+_runtime_state/
+_cache/
+config/
+data/
+logs/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+.env
+.env.*
+*.xlsx
+*.csv
+*.zip
+BUILD_INFO.json
+mca_v01_paths.sha256
+
+node_modules/
+.pytest_cache/
+node_sources_setup.log
+install_error.log
+build_error.log

@@ -1,0 +1,14 @@
+{
+  "collector_version": "3.13.0",
+  "date": "2026-10-04",
+  "pytest": "9 passed",
+  "python_compile": "passed",
+  "synthetic_confirmed_1000": "passed",
+  "offline_replay_confirmed_1000_vs_generic_candidates": "passed",
+  "confirmed_amount_policy": "mapped positive Envelope diamondCount only",
+  "generic_1000_policy": "diagnostic-only; never promoted to amount",
+  "lifecycle_diff": true,
+  "post_cleanup_future_window_probe": true,
+  "gui_confirmed_1000_badge": true,
+  "live_windows_verification": "pending next field run"
+}

@@ -1,0 +1,21 @@
+TikTok LIVE Collector v3.18.1 — Gift Catalog 410 Recovery (2026-11-16)
+
+Base: complete integrated v3.18.0 release; not a separate patch or process.
+
+Confirmed failure:
+- SOURCE_URL was https://bettertok.app/tools/tiktok-gifts/region/ja-JP
+- It now answers HTTP 410 Gone; no JA region cards are available from this path.
+- Fresh installs had only eight bundled Japanese gift aliases with no price or image.
+
+Fix:
+- Primary gift-list source uses bundled TikTokLive 6.6.6 async web client and public webcast/gift/list route; no signer required by this route.
+- Normalize gift ID, display name, diamond_count and image from TikTok response, persist a compact index.
+- Show saved TikTok catalog in the SAME Chrome gift directory even when no LIVE session exists.
+- Retain confirmed Japanese names, manually curated aliases and legacy high-confidence cache; no name translation guesses.
+- Preserve last verified catalog on offline retry and reject tiny partial upstream results.
+- Unknown gift price is null, not zero in GUI. Preserve explicit confirmed zero.
+- Read-only catalog GUI polling no longer writes metadata or rescans the saved cache.
+- Keep original Collector endpoints, history DB integration and one-click deployment. Existing BetterTok parser is disabled, not used as a blocking source.
+
+Offline regression: test_gift_catalog_recovery_v3181.py with mocked TikTok API; original history, lifecycle and treasure tests.
+Not yet validated: real HTTP connectivity in the user's Japan Windows environment, Windows bootstrap, and real LIVE workload.

@@ -1,0 +1,9 @@
+TikTok LIVE Collector v3.19.5 — Native member display readability
+
+- Fixed native renderer shrinking every VIP card and its line-height to fit; unreadable overlapping text on busy OBS monitor was possible.
+- Visible member cards now retain stable type sizes and line spacing; extra alerts wait in the existing FIFO queue instead of forcing smaller text.
+- Text has a dark outline independent of the card background alpha (works with 0% background setting).
+- Positioning frame changed to a slim outline and a small top drag label; content starts below it.
+- Member notification data remains read-only; no archive or schema changes.
+- Unicode fallback behavior is still limited by installed Windows glyphs, including custom TikTok emoji/private-use glyphs.
+- Windows physical display rendering must still be verified on the user's machine.

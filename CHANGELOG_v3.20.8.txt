@@ -1,0 +1,20 @@
+v3.20.8　成员速读与原窗预览
+
+现场使用
+• 成员投屏 → 卡片文字与排版。成员速读将首次入场与回访摘要合并；同场再次入场单独显示次数。以“前回の記録は40日前”区分已记录的历史与观众的实际缺席。新安装采用速读，复制了旧配置的用户保持详细模式。
+• 两种模式共用原有触发筛选与资料来源。速读暂时禁用详细历史显示控件；切回详细模式恢复原有选项。速读切换不会重置采集、窗口尺寸、字号或用户颜色。
+• 样式控件旁可以固定长昵称、切到六人连续入场或清除模拟。切换这两个样例仅替换模拟卡，正式卡片保留。实屏仍由原生子进程绘制。
+• 日文/中文换行在可行的断点避开常见闭括号、标点行首和开括号行尾；英文单词优先整体换行；过长单词按字素拆分。不强制缩小字号。
+
+设计依据与取舍
+YouTube Live Control Panel 的紧凑面板按当前任务精选信息。成员屏优先显示谁来了、是否常客、多久前有记录；详细历史保留在详细模式。
+https://support.google.com/youtube/answer/2907883
+Streamlabs Alert Box 的设置、变体和测试工作流用于参考。本版把外观测试放在文字设置旁边，使用原生渲染，不增加第二套预览布局。
+https://support.streamlabs.com/hc/en-us/articles/52499995174299-Setting-up-Your-Streamlabs-Alerts
+W3C 日本語組版処理の要件 §3.1。本版实现常见标点的禁则子集，保留原昵称及组合 emoji。
+https://www.w3.org/TR/jlreq/
+
+复核
+docs/validation_v3.20.8 内三张 PNG 是生产 Pillow 渲染器的实际输出（合成输入，Linux 字体）。
+python -m unittest discover；node validate_member_form_v327.cjs；python validate_member_http_v328.py；python verify_release_integrity.py。
+Windows 双屏 DPI、系统字体、OBS 和真实直播仍需现场验收。

@@ -1,0 +1,32 @@
+{
+  "collector_version": "3.16.0",
+  "validated_at": "2026-10-04",
+  "status": "offline_qualified_one_live_capture_still_required_for_current_upstream_delivery",
+  "checks": {
+    "python_compileall": true,
+    "parallel_treasure_v316": {"passed": 4, "protocol_amount": 600, "legacy_portal_total": 1000},
+    "legacy_portal_current_tests": true,
+    "treasure_forensics_tests": true,
+    "treasure_temporal_tests": true,
+    "resilience_tests": {"passed": 9},
+    "self_check_v3": true,
+    "node_syntax": true,
+    "node_self_test": {"protocol_amount": 600, "legacy_portal_total": 1000, "auth_cookie_bundle": true, "raw_wire_amount": 600},
+    "original_v2_24_9_wire_regression": {"passed": 9},
+    "real_2026_10_03_replay": {
+      "verdict": "positive_amount_observed",
+      "known_creation_protocol_amount": 20,
+      "known_creation_people_count": 16,
+      "business_type": 1,
+      "false_legacy_sum_created": false,
+      "confirmed_1000_count": 0,
+      "legacy_portal_1000_count": 0
+    }
+  },
+  "historical_finding": "Original v2.24.9/v3.10 code and original regression tests confirm business_type=4 Portal compatibility behavior field5+field6; original regression includes 600+400=>1000. v3.11 removed that behavior.",
+  "current_policy": "Keep protocol field5 amount and legacy Portal field5+field6 compatibility result in parallel with explicit provenance; do not promote generic numeric candidates.",
+  "replay_policy": "Capture every Node RAW_DATA protobuf message into a reusable corpus so future parser/association changes can be replayed offline from one live stream.",
+  "known_gap": "No supplied historical live capture containing a positive Portal 600+400 creation payload was found. Current TikTok upstream delivery still requires one real live capture; that capture is intended to be reusable for subsequent offline iterations.",
+  "browser_dom_edge_default": false,
+  "python_runtime": "3.12.10"
+}

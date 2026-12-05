@@ -1,0 +1,17 @@
+Release test summary v3.20.6
+
+Base: v3.20.5 complete one-click ZIP, direct source edits to member_native_overlay.py only,
+plus version/release/test files. Collector acquisition and historical DB untouched.
+
+New unit coverage: test_member_cross_monitor_dpi_v326.py
+- 100% -> 150% move preserves saved width/height in physical pixels.
+- Repeated back-and-forth move does not accumulate scaling.
+- Windows DPI suggested 900x600 must not override 720x480 without WM_SIZING.
+- Explicit edge/corner resizing still changes dimensions.
+- Fonts and card height unchanged by a pure DPI transition.
+- Native message handlers and POST guard are present.
+
+Existing full regression suite: 159 total, 157 passed, 2 skipped (Windows-specific), 0 failed;
+command: python -m unittest discover -p 'test_*.py'
+Standalone package verifier: python verify_release_integrity.py RELEASE.zip
+Windows PowerShell, real Win32 DPI events, physical secondary monitor and OBS capture: NOT TESTED.

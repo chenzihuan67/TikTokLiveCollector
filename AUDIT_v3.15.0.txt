@@ -1,0 +1,7 @@
+v3.15.0 ALL_CHANNELS audit
+- Restored historical Node Connector + Browser DOM launchers removed in v3.11.
+- Restored PirateTok live-js 0.1.5 alongside current PirateTok live-py 0.2.0.
+- Added all restored sources to source policy as optional.
+- Preserved Python 3.12.10.
+- No source is marked successful merely because another source succeeds.
+- Single-stream objective: observe which independent route, if any, sees a positive treasure amount.

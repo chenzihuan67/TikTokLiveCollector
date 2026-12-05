@@ -1,0 +1,7 @@
+TikTok LIVE Collector v3.12.1
+
+- Fixed treasure table column mismatch: amount and recipient count no longer shift under the wrong headers.
+- Treasure rows now render 7 cells matching the 7 treasure headers: time, user, business type, amount, status/open state, TreasureBoxID, event count.
+- Recipient/people count remains available inside the expanded lifecycle detail.
+- Direct/PirateTok worker now preserves the full connection exception traceback in direct_source_manifest.json as last_traceback for reconnect diagnosis.
+- v3.12 entity reconciliation and timed gift quantity sorting are retained.

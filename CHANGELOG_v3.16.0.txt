@@ -1,0 +1,27 @@
+TikTok LIVE Collector v3.16.0
+
+1. 恢复并隔离旧版 Portal 兼容总额
+- 核实 v2.24.9 / v3.10 原版代码：business_type=4 时旧逻辑把 field#5 + field#6 作为 total_spend_coins。
+- 核实旧原版 regression：600 + 400 => 1000。
+- v3.16.0 保留 protocol_amount_coins=field#5，同时单独保存 legacy_portal_total_coins=field5+field6。
+- compatibility 值明确标记 v2.21-v3.10_compat，不覆盖协议保守金额。
+
+2. 多源一致实现
+- 主 TikTokLive wire/parser、PirateTok、TikFinity、Node Connector、canonical merge 均支持双结果语义。
+- cleanup 空字段/0 不抹掉此前正数金额或兼容总额。
+
+3. 一场直播形成可重放 corpus
+- Node Connector ControlEvent.RAW_DATA 对所有 protobuf webcast message 落盘到 events_node_wire.jsonl。
+- 保存 message type、payload length、SHA-256、base64 payload、source、timestamp。
+- treasure_replay.py 可读取 Node raw corpus，后续新 parser 优先离线重放。
+
+4. Authenticated Node
+- 保留 v3.15.2 的 sessionId + ttTargetIdc cookie bundle 修复。
+- 保留 raw WebcastEnvelopeMessage minimal wire decoder。
+
+5. 已知死路
+- Browser DOM / Edge 默认关闭，不自动启动。
+
+6. 安装/版本
+- Python runtime 保持 3.12.10。
+- 安装目录改为 TikTokLiveCollector_v3.16.0_PARALLEL_TREASURE。

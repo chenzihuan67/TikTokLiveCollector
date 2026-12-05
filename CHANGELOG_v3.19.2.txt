@@ -1,0 +1,10 @@
+TikTok LIVE Collector v3.19.2 — native member runtime and Japan-time UI
+
+1. Removed invisible Chrome iframe as the owner of the member alert engine. The existing backend now reads the already-projected Collector event feed, performs eligible users' read-only indexed history lookups and publishes native cards. Main Chrome UI remains unchanged as the operator interface.
+2. Manual preview buttons now directly invoke a native display API. No live capture or history DB is modified by previews. Six-person scrolling simulation uses the same native card queue.
+3. Per-message ID join deduplication, repeat entrances, historical level fallback, return frequency classification, read-only cache, prioritized lookups and bounded queues are retained.
+4. Native status includes events processed, displayed alerts, queued cards, and runtime errors. Opening the window confirms its first draw but status additionally reveals whether feed is active.
+5. Japan-time display for the operator event list, previous observation, history status, gift catalog update, completed-session list, history table and treasure window. UTC ISO strings remain untouched in archived events and SQLite.
+6. Fixed a Windows portable-Python bug risk: Japan time conversion uses fixed UTC+9, not an external zoneinfo database.
+
+TESTING: Python regressions and backend mocked feed/preview tests; JavaScript syntax / installer manifests verified. Physical Windows desktop transparency has NOT been validated here.

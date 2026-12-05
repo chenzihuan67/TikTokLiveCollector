@@ -1,0 +1,150 @@
+{
+  "collector_version": "3.24.0",
+  "schema_version": "4.0",
+  "release_date": "2026-11-24",
+  "release_type": "mca-evidence-ledger",
+  "source_tree_policy": "portable-one-folder",
+  "runtime_patch_previous_version": false,
+  "build_mode": "portable-python-plus-optional-node-all-channels",
+  "default_install_root": "extracted-package-folder",
+  "required_sources": [
+    "anonymous",
+    "authenticated_when_monitor_account_enabled"
+  ],
+  "auto_optional_sources": [
+    "piratetok_live_py_direct"
+  ],
+  "treasure_policy": "Run conservative protocol amount and historical Portal compatibility amount in parallel. Protocol amount remains Envelope field #5; for business_type=4 the v2.21-v3.10 compatibility total field5+field6 is retained separately with explicit provenance. Never let cleanup zeros erase prior positive observations.",
+  "treasure_1000_diagnostics": [
+    "confirmed mapped amount >=1000 marker",
+    "per-EnvelopeID source-observation lifecycle diff",
+    "exact-1000 paths are confidence-ranked instead of treating every numeric 1000 as an amount candidate",
+    "high confidence requires treasure/Envelope context plus amount-like field path",
+    "generic priorityScore/duration/social-message 1000 values are sampled then suppressed from forensic spam",
+    "ordinary gift diamondCount=1000 is not promoted to a treasure amount candidate",
+    "GUI 1000+ badge remains reserved for confirmed mapped treasure amounts"
+  ],
+  "notes": "MCA gift attendance and account amounts in all users, individual history and member reminders. Collector events and amounts retain their source.",
+  "manual_optional_sources": [
+    "browser_dom_observer_disabled_by_default_known_dead_route"
+  ],
+  "post_session_storage_policy": {
+    "default": "trim_full_raw",
+    "override_env": "TLC_KEEP_FULL_RAW=1",
+    "retains": [
+      "session.db",
+      "events_canonical.jsonl.gz",
+      "events_clean.jsonl.gz",
+      "treasure_wire_watch.jsonl.gz",
+      "direct_treasure_forensics.jsonl.gz",
+      "protocol_watch.jsonl.gz",
+      "CSV/Excel/session metadata"
+    ],
+    "discards": [
+      "wire_messages.jsonl.gz",
+      "websocket_messages_preparse.jsonl.gz",
+      "events_raw.jsonl(.gz)",
+      "events_direct_raw.jsonl(.gz)",
+      "events_node_raw.jsonl(.gz)",
+      "events_browser_dom_raw.jsonl(.gz)",
+      "events_tikfinity_raw.jsonl(.gz)"
+    ]
+  },
+  "history_database": {
+    "module": "history_database.py",
+    "default_db": "data/history/collector_history.sqlite3",
+    "db_path_selectable": true,
+    "archive_roots_selectable": true,
+    "live_import_policy": "scan finalized archives and synchronize committed canonical blocks from this instance",
+    "incremental": "new_and_changed_archive_file_versions",
+    "alerts": "initial opt-in known-level join reminder"
+  },
+  "gift_catalog": {
+    "primary": "TikTok webcast/gift/list",
+    "japanese_names": [
+      "TikTok JP-locale independent request (exact ID+price; actual Japanese returned only)",
+      "FANATOMY Japanese community catalogue (unique English+coin match)",
+      "bundled reviewed Japanese community seed (unique English+coin match)",
+      "existing manual or prior verified names always retain precedence"
+    ],
+    "status": "unverified online on real Windows; no claim of 797 JP aliases"
+  },
+  "member_display": {
+    "pre_display_history_lookup": true,
+    "vip_categories": [
+      "unrecorded",
+      "long_absence",
+      "frequent",
+      "returning"
+    ],
+    "repeat_join_alerts": true,
+    "default_trigger": "join",
+    "user_configurable_window_size": true,
+    "independent_language": true,
+    "independent_idle_active_opacity": {
+      "background": "native per-pixel alpha, 0..100",
+      "content": "native glyph alpha, 0..100",
+      "idle": "truly transparent when no cards",
+      "preview": "direct backend UI-only, no archive"
+    },
+    "preview_without_live": true,
+    "natural_language": "Three independently localized member-card sentences for visit history, recency, last activity, and unknown data; no field-style count labels.",
+    "scrolling": {
+      "mode": "vertical_auto_up_or_down",
+      "real_motion": "Native card-position transition animations",
+      "visible_timing": "admission time plus entry-animation allowance; no Windows presentation acknowledgment",
+      "duration_rules": "priority_by_level_up_to_eight_user_defined_tiers",
+      "queue": "bounded priority by recent arrival; shared measured layout; hidden cards pause",
+      "preview": "Six synthetic events queued and rendered by native process, no DB writes"
+    },
+    "native_renderer": "Win32 layered text overlay; fixed-size legible queue; no auto font shrinking; outlined text and compact positioning marker",
+    "event_source": "Collector backend, no hidden browser iframe",
+    "simulation": "direct native frame read-only tests with no event archive or DB mutation",
+    "native_display_timezone": "Asia/Tokyo",
+    "positioning_frame": "ephemeral manual show/hide, visible border even when empty, not archived",
+    "nickname_rendering": {
+      "font_fallback": "portable Windows-installed Segoe UI Emoji/Symbol and CJK fonts; per-grapheme fallback",
+      "wrap": "cluster-aware; no splitting flags, ZWJ emoji or combining marks",
+      "archive_changes": false,
+      "windows_emoji_support": "unverified on physical Windows desktop"
+    },
+    "resize_modes": [
+      "frame",
+      "proportional"
+    ],
+    "card_customization": [
+      "extra_height",
+      "body_line_limit",
+      "name_line_limit"
+    ]
+  },
+  "default_data_path": {
+    "preferred_if_exists": "C:\\TikTokLiveSettingFile\\TikTokLiveCollector\\data",
+    "fallback": "previous portable folder",
+    "explicit_saved_path_overrides": true,
+    "archive_scan_independent": true
+  },
+  "member_projection": {
+    "display_engine": "Win32 UpdateLayeredWindow with Pillow private runtime",
+    "default_background_alpha": 94,
+    "default_text_alpha": 100,
+    "scrolling": "Python runtime shared layout and native interpolation",
+    "trigger_policy": "JOIN by default. Only enabled trigger kinds can create cards or replace visible event captions; disabled interactions may extend lifetime according to refresh_on_activity. Real re-entrances still update the same active card.",
+    "data_policy": "bounded presentation journal in config/member_alert_history.sqlite3; original archive/history DB unchanged",
+    "windows_field_test": "NOT RUN: physical multi-monitor Windows/DPI and capture tests remain required.",
+    "live_settings": "debounced delta save and existing-card text/style rebuild"
+  },
+  "audience_analysis": {
+    "overview": "Atomic published snapshot with ordered checkpoints and same-day incremental reuse.",
+    "single_user": "complete observed canonical/eligible CLEAN history by stable platform UID",
+    "event_pagination": "read-only full event detail",
+    "live_policy": "Live-safe snapshot workers; manual imports temporarily pause publication and revalidate source revisions."
+  },
+  "opt_in_sources": [
+    "piratetok_js",
+    "node_connector",
+    "node_connector_auth",
+    "tikfinity",
+    "browser_dom"
+  ]
+}

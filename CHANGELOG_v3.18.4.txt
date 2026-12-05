@@ -1,0 +1,43 @@
+TikTok LIVE Collector v3.18.4 — Member popup resize and event triggers (2026-11-16)
+
+COMPLETE ONE-CLICK PACKAGE: Single original Collector program with in-process
+history DB and member-facing popup; not a standalone DB, plugin or partial patch.
+
+NEW / FIXED:
+- The Member Display settings page provides editable popup WIDTH and HEIGHT,
+  three size presets, an "apply to already-open popup" control, and a separately
+  adjustable member-text scale (60–200%); operator UI zoom is unaffected.
+- Chrome popup is independently resizable by dragging borders. Optionally save
+  manually resized dimensions to the application's own config folder for reuse.
+- Member display events are now EXPLICITLY selectable. DEFAULT IS JOIN ONLY.
+  Optional events: comment, emote_chat, gift, like, share, follow, treasure_box
+  (envelope mapped into treasure_box). Unselected events cannot start a card.
+- Identifiable nontrigger events still refresh cached history and, if enabled,
+  extend an already-visible card's duration (including likes). They do not
+  fabricate a join or add a member-facing card.
+- One member display alert per user/session remains the default. An opt-in
+  repeat mode has configurable cooldown (5–600 seconds) to prevent floods.
+- A join without level may show late when later activity supplies qualifying
+  level, but still shows the original join timestamp and join category.
+- Historical level fallback remains opt-in and is labeled as historical.
+- Previous configs lacking event triggers migrate to join-only defaults.
+- All existing event archives, in-process member feed, original Collector UI,
+  history DB, gift catalogs and 1-click setup are retained; popup read operations
+  never re-archive historical events.
+
+VALIDATION:
+- Python 34 history/member/lifecycle regression tests, 9 additional
+  treasure/resilience regression tests and offline self_check_v3 passed.
+- Browser VM test checks default join-only, optional triggers, delayed level,
+  activity refresh and repeat cooldown. Embedded GUI and member JS syntax check.
+- Full ZIP file hashes validated with manifest.
+
+LIMITATIONS:
+- This build environment is Linux: real Windows setup/browser popup resize
+  and actual LIVE capture with 12 GB production archives have NOT been tested.
+- Popup width/height adjustments may be bounded by Chrome/Windows screen limits.
+- Captured arrival is an observation, not proven presence or departure.
+- Entry events without stable user ID cannot be projected. Delayed classification
+  is based on events actually observed; it never invents missing entry events.
+- At extreme event rates, fixed live feed buffers can omit projection notices,
+  though the archived capture chain is unaffected.

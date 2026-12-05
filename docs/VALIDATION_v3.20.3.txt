@@ -1,0 +1,26 @@
+TikTok LIVE Collector v3.20.3 — install-manifest repair validation
+Date: 2026-11-18
+
+Reproduced user report from the original delivered v3.20.2 ZIP:
+- INSTALL_AND_RUN.ps1 $Version = "3.20.1"
+- BUILD_ONCE.ps1 $Version = "3.20.1"
+- SOURCE_MANIFEST.json collector_version = "3.20.1"
+- SOURCE_MANIFEST checksums mismatch exactly: VERSION.json, collector.py, gui.py, member_native_overlay.py, member_projection.py
+- This causes an unconditional preflight failure even when the ZIP is fully extracted.
+
+Fix in v3.20.3:
+- Use VERSION.json as the release version in both PowerShell installer and build scripts.
+- Regenerate manifest for every packaged static file, including the new docs and tests.
+- Verify final zip entries against regenerated SHA-256 manifest and SHA256SUMS.txt.
+- Show specific missing/corrupt static file names instead of an outdated version prompt.
+- Check BUILD_INFO version before accepting a previously prepared in-folder runtime.
+
+Test commands (from extracted folder):
+  python -m unittest discover -p "test_*.py" -q
+  python verify_release_integrity.py .
+  python verify_release_integrity.py <full ZIP path>
+
+Boundary:
+- Automated Python regressions and independent final-ZIP/extraction/manifest checks run under Linux.
+- PowerShell cannot be executed in the available environment; Windows RUN_ME.cmd first-time install, actual transparent window, live TikTok and 12GB archive benchmark remain unverified.
+- No internet runtime setup was attempted during validation; Windows first-run may need network and is subject to third-party service availability.

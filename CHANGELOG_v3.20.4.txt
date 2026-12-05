@@ -1,0 +1,12 @@
+TikTok LIVE Collector v3.20.4 — native resize stability
+
+- Windows WM_SIZING only edits the candidate RECT; it NEVER calls heavy Pillow/GDI rendering before the OS applies new geometry.
+- WM_SIZE during an interactive drag is coalesced into timer-preview frames (~20 fps); preview is resized/cropped from cached RGBA frame without rerunning font measurement or card layout.
+- On mouse release, a single full-quality redraw uses the final native geometry; proportional font scale is kept locally AND included in that redraw until the backend acknowledges its settings POST. This avoids the old/new font-size flash.
+- Aspect corner dragging uses smooth least-squares projection and preserves the opposite anchor, removing horizontal/vertical switching mid-drag.
+- Resize and corner grab areas expanded to 16/28 physical pixels. When positioning guide is ON, its 16px perimeter now has >0 alpha for Win32 hit testing (nearly invisible away from the drawn outline); fully transparent pixels pass mouse events through. When guide OFF, all idle pixels remain RGBA zero.
+- Backend saved geometry cannot SetWindowPos over a user drag; viewport reports pause until mouse release.
+- Mode change is picked up at next sizing interaction, no child-process restart required.
+- Collector capture and cross-history DB unchanged.
+
+Test boundary: math/layout/pure-preview and Linux regression suite plus final ZIP manifest checks. Windows physical WM_SIZING, DPI, click hit testing and actual visual flicker cannot be asserted here.

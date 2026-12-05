@@ -1,0 +1,6 @@
+v3.20.2 — Member resizing and card layout
+- Window resizing offers frame-only or proportional layout sizing.
+- Native WM_SIZING keeps window aspect ratio in proportional mode.
+- Additional card height and independent name/body line limits are adjustable and persisted.
+- Collector capture and history database logic not changed.
+- Windows native interaction remains unverified on physical Windows.

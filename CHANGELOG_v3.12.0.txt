@@ -1,0 +1,8 @@
+TikTok LIVE Collector v3.12.0
+
+- Treasure page now reconciles append-only GUI rows with SQLite V3 treasure entities on every read.
+- Late DIRECT/aux amount enrichment is immediately visible even if the original projection row was already tailed by the GUI.
+- Adds a presentation-only fallback row when an entity exists but its rebuilt projection row was never observed by the GUI tail cursor.
+- Timed gift statistics add "按礼物总数量" sorting (quantity desc, then value desc).
+- Existing "按礼物总金额" sorting is unchanged.
+- No generic protobuf integers are promoted to treasure amount; amount still requires mapped positive evidence.

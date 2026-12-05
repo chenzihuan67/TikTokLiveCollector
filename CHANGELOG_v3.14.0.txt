@@ -1,0 +1,16 @@
+TikTok LIVE Collector v3.14.0
+2026-10-04
+
+Treasure 1000 cross-event forensics
+- Field sample confirmed AUTH/ANON and PirateTok can all receive only Portal display=2 cleanup for the same TreasureBoxID, with no positive amount field.
+- Main WebSocket watcher now scans a wider busy-room 30-second window for exact 1000 protobuf/text candidates.
+- Exact-1000 candidates no longer need to contain the TreasureBoxID to be retained. They are labelled same_payload_exact_id or temporal_only.
+- A compact treasure_diagnostics_latest.json index is maintained live and attached to GUI treasure rows.
+- Unknown treasure rows show `1000候选 N` when diagnostic candidates exist. This never changes the analytical amount.
+- PirateTok now recursively scans every decoded event for exact numeric/text 1000 occurrences, stores their JSON paths, and keeps recent temporal context around amount-less Envelope cleanup observations.
+- PirateTok manifest exposes exact-1000 candidate count and recent candidate metadata; process details show the count.
+
+Safety/integrity
+- No generic 1000 value is promoted as treasure amount.
+- Official amount remains mapped positive Envelope diamondCount or independently mapped positive treasure evidence only.
+- Python portable runtime remains 3.12.10.

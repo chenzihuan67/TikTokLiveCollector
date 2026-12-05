@@ -1,0 +1,9 @@
+TikTok LIVE Collector v3.19.6 — Compact and readable member overlay
+
+- Fix actual photo bug: one alert no longer sinks to the bottom of a huge positioning frame.
+- Anchor alerts from the top underneath the positioning header.
+- Add adjustable per-line backing strip to protect text on busy OBS/screens even with card background 0%.
+- Add one-click readable compact 780x300 preset (115% content scale).
+- Preserve real alpha transparency outside content, 6-user test, position guide, history, queue, unicode text.
+- No new installer, runtime, DB schema or event writes.
+- Windows desktop effect still needs physical verification.

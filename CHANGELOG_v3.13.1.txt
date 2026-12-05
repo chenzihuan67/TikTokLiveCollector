@@ -1,0 +1,10 @@
+TikTok LIVE Collector v3.13.1
+
+Installer/runtime bootstrap hotfix
+
+- Restores the validated portable runtime Python 3.12.10.
+- v3.13.0 accidentally rewrote the runtime version string `3.12.10` as invalid `3.13.00`, causing HTTP 404.
+- Uses the official python.org `python-3.12.10-embed-amd64.zip`, with the official `embeddable-amd64` filename as fallback.
+- Rejects obviously truncated/small Python downloads before extraction.
+- Replaces fixed _pth filename handling with dynamic `python*._pth` detection.
+- Keeps all v3.13.0 Treasure 1000 forensic diagnostics unchanged.

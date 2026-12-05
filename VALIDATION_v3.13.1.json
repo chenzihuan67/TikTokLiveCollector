@@ -1,0 +1,13 @@
+{
+  "collector_version": "3.13.1",
+  "release_date": "2026-10-04",
+  "scope": "bootstrap hotfix",
+  "checks": {
+    "invalid_3_13_00_runtime_reference_absent": true,
+    "restored_runtime_version": "3.12.10",
+    "python_primary_url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
+    "python_fallback_url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embeddable-amd64.zip",
+    "dynamic_pth_detection": true,
+    "treasure_1000_forensics_preserved": true
+  }
+}

@@ -1,0 +1,17 @@
+TikTok LIVE Collector v3.18.5 — Repeated VIP arrivals (2026-11-16)
+
+- Member-facing display is intended to track notable returning viewers. Default popup trigger remains JOIN ONLY, but genuine re-entry by the same user is allowed and announced by default, even if the user was already shown earlier in the session.
+- Cards show the observed entry ordinal in the current collector session (entry 1, entry 2, ...), not an inferred departure or guaranteed physical presence.
+- Repeat arrivals are NOT governed by the 60s cooldown for optional comment/like/gift retriggers. Non-entry repeats remain opt-in with the ordinary cooldown.
+- Stable platform msg_id is preserved in the lightweight read-only popup feed. Identical room+msg_id entry broadcasts do not duplicate alerts. When either observed join has no msg_id, configurable small time-window suppression (default 2s; configurable 0-10s) prevents most duplicated observations. Different known IDs are always allowed, even within the window.
+- Previously configured member settings automatically receive repeat_joins=True and duplicate_join_seconds=2 defaults, with independent on/off controls. No data migration or new DB files needed.
+- Existing program, settings, history DB, popup resize, language controls and single-click installation are retained. Historical data is queried read-only and never re-archived because of repeated popup views.
+
+VALIDATION:
+- Source Python syntax; 35 focused regression tests; 9 treasure/resilience tests and offline self_check_v3; JavaScript member-popup VM re-entry/duplication test; embedded GUI browser JavaScript parse; full ZIP SHA256 validation.
+- Real Windows first-install/live arrival stream/12GB archive load NOT tested in this Linux environment.
+
+LIMITATIONS:
+- Broadcast dedup without message IDs is heuristic and may merge distinct very-fast arrivals; users can set duplicate_join_seconds=0.
+- Physical exits or continuous viewer presence are never inferred from the absence of messages.
+- Live popup feed has finite queue buffers; high-rate events can be missed even though the underlying archived events are unaffected.

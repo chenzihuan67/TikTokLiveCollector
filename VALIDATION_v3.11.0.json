@@ -1,0 +1,175 @@
+{
+  "collector_version": "3.12.0",
+  "schema_version": "4.0",
+  "validated_at": "2026-10-03",
+  "qualification": "offline release qualification passed; Windows live protocol field-check remains required",
+  "python_compile": {
+    "files": 29,
+    "errors": 0
+  },
+  "gui_javascript": {
+    "chunks": 4,
+    "node_syntax_check": "pass",
+    "node_version": "22.16.0"
+  },
+  "tests": {
+    "treasure_forensics": "pass",
+    "self_check_v3": {
+      "status": "pass",
+      "summary": {
+        "ok": true,
+        "sqlite": "ok",
+        "source_events": 7,
+        "canonical_events": 4,
+        "common_strong": 3,
+        "coverage": 0.75,
+        "gift_count": 1,
+        "gift_value": 100,
+        "treasure_entity": "ENV1",
+        "recovered_incident_persisted": true,
+        "rolling_coverage": 0.75,
+        "quarantine_records": 1,
+        "late_revision_projection": true,
+        "canonical_revision_history": true,
+        "multisource_storage_compaction": true,
+        "gui_independent_health_monitor": true,
+        "sqlite_explicit_transaction_mode": true,
+        "sqlite_orphan_transaction_recovery": true,
+        "source_health_registration_race": true,
+        "deterministic_gzip": true,
+        "piratetok_direct_amount": 600,
+        "piratetok_absent_amount_is_unknown": true,
+        "treasure_amount_incident": true,
+        "optional_source_failure_not_health_fault": true,
+        "auth_unconfigured_not_expected": true,
+        "multi_source_positive_amount_resolution": 600,
+        "multi_source_amount_conflict_detected": true,
+        "treasure_amount_grace_no_false_incident": true,
+        "unicode_sample": "测试🦋"
+      }
+    },
+    "test_resilience": {
+      "status": "pass",
+      "tests": 9
+    }
+  },
+  "field_replay": [
+    {
+      "label": "2026-09-27-short",
+      "verdict": "no_envelope_observed",
+      "sources": {
+        "authenticated": 4388,
+        "anonymous": 5659
+      },
+      "envelope_count": 0,
+      "positive_amount_envelope_count": 0,
+      "cleanup_without_amount_count": 0,
+      "gift_panel_updates_excluded": 200
+    },
+    {
+      "label": "2026-09-27-main",
+      "verdict": "cleanup_only_upstream_gap",
+      "sources": {
+        "authenticated": 15306
+      },
+      "envelope_count": 1,
+      "positive_amount_envelope_count": 0,
+      "cleanup_without_amount_count": 1,
+      "gift_panel_updates_excluded": 279
+    },
+    {
+      "label": "2026-09-30-short",
+      "verdict": "no_envelope_observed",
+      "sources": {
+        "authenticated": 41,
+        "anonymous": 47
+      },
+      "envelope_count": 0,
+      "positive_amount_envelope_count": 0,
+      "cleanup_without_amount_count": 0,
+      "gift_panel_updates_excluded": 6
+    },
+    {
+      "label": "2026-09-30-main",
+      "verdict": "cleanup_only_upstream_gap",
+      "sources": {
+        "authenticated": 16051
+      },
+      "envelope_count": 1,
+      "positive_amount_envelope_count": 0,
+      "cleanup_without_amount_count": 1,
+      "gift_panel_updates_excluded": 304
+    }
+  ],
+  "diagnostic_bundle": {
+    "zip_test": null,
+    "treasure_diagnosis_present": true,
+    "verdict": "cleanup_only_upstream_gap",
+    "manifest_present": true
+  },
+  "static_gates": {
+    "checks": {
+      "version_collector": true,
+      "no_diamond_plus_people": true,
+      "promotion_not_amount_predicate": true,
+      "node_launcher_removed": true,
+      "browser_dom_launcher_removed": true,
+      "active_sources_exact": true,
+      "patched_wheel_hash_ok": true,
+      "giftpanel_exclusion": true,
+      "treasure_health": true,
+      "diagnostic_replay": true
+    },
+    "all_pass": true,
+    "wheel_sha256": "ac70492fd87f4de9971a4323f14da2b6cc720243b200c6ad2edd9e87b30a5480"
+  },
+  "source_policy_migration": {
+    "loaded": {
+      "authenticated": {
+        "selected": false,
+        "required": false,
+        "optional": true,
+        "disabled_reason": "Disabled by configuration (monitor account not signed in)"
+      },
+      "anonymous": {
+        "selected": true,
+        "required": true,
+        "optional": false,
+        "disabled_reason": ""
+      },
+      "direct": {
+        "selected": true,
+        "required": false,
+        "optional": true,
+        "disabled_reason": ""
+      },
+      "tikfinity": {
+        "selected": true,
+        "required": false,
+        "optional": true,
+        "disabled_reason": ""
+      }
+    },
+    "rewritten_schema": 4,
+    "rewritten_sources": [
+      "anonymous",
+      "authenticated",
+      "direct",
+      "tikfinity"
+    ],
+    "retired_removed": true
+  },
+  "treasure_invariants": [
+    "diamondCount field #5 is amount; peopleCount field #6 is headcount",
+    "people/promotion are never added to amount",
+    "unknown/default zero is never promoted as real amount",
+    "positive same-ID amount survives later amount-less lifecycle rows",
+    "conflicting positive amounts prevent implicit cleanup propagation",
+    "GiftPanelUpdate is excluded from treasure",
+    "generic schema-less protobuf integers remain forensic-only"
+  ],
+  "known_limitations": [
+    "A creation/amount frame not delivered by upstream cannot be reconstructed without another exact evidence source.",
+    "Windows PowerShell, DPAPI and real LIVE connectivity were not executable on this Linux build host."
+  ]
+}

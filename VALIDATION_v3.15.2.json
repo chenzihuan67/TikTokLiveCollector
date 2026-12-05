@@ -1,0 +1,23 @@
+{
+  "collector_version": "3.15.2",
+  "date": "2026-10-04",
+  "status": "offline_pass",
+  "checks": {
+    "python_compileall": true,
+    "python_resilience_9_of_9": true,
+    "self_check_v3": true,
+    "treasure_forensics_1000_fixture": true,
+    "treasure_temporal_regression": true,
+    "node_syntax": true,
+    "node_treasure_600_fixture": true,
+    "node_bigint_id": true,
+    "node_auth_cookie_bundle": true,
+    "node_raw_webcast_envelope_wire_600": true,
+    "browser_dom_default_disabled": true,
+    "node_22_23_0_official_sha256_verified_from_nodejs": true
+  },
+  "known_external_limits": [
+    "real TikTok upstream treasure delivery not reproducible offline",
+    "Windows PowerShell/DPAPI execution not available in Linux sandbox"
+  ]
+}

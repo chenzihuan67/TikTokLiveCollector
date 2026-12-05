@@ -1,0 +1,20 @@
+{
+  "collector_version": "3.15.0",
+  "validated_at": "2026-10-04",
+  "scope": "offline all-channels release validation",
+  "status": "passed",
+  "checks": {
+    "python_compile_active_tree": true,
+    "v3_self_check": true,
+    "treasure_forensics_regression": true,
+    "treasure_temporal_regression": true,
+    "resilience_tests": "9/9 passed",
+    "source_policy_schema4_to_schema5_migration": true,
+    "node_collector_syntax": true,
+    "browser_dom_syntax": true,
+    "node_treasure_self_test_amount": 600,
+    "browser_dom_self_test_amount": 600,
+    "python_runtime_pin": "3.12.10"
+  },
+  "live_status": "Windows/TikTok live verification pending; all supplemental routes are optional and isolated"
+}

@@ -1,0 +1,17 @@
+AUDIT — TikTok LIVE Collector v3.17.1
+Scope: post-session retention and storage footprint.
+
+Default policy:
+1. Capture broadly while LIVE is active.
+2. Stop all workers before retention changes.
+3. Preserve analytical CLEAN/canonical/SQLite and targeted treasure evidence.
+4. Delete generic full raw streams only after session finalization.
+5. Record every deletion in evidence/retention_manifest.json.
+6. TLC_KEEP_FULL_RAW=1 is the explicit opt-in escape hatch.
+
+2026-10-09 replay:
+- pre-trim extracted bytes: ~298.6 MB
+- discarded full raw bytes: 204,730,750
+- discard failures: 0
+- resulting session directory: ~90 MB
+- resulting ZIP: ~22 MB

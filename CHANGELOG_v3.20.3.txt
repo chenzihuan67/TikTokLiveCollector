@@ -1,0 +1,12 @@
+TikTok LIVE Collector v3.20.3 — release integrity and install hotfix
+
+Root cause: v3.20.2 package included a v3.20.1 SOURCE_MANIFEST.json and hard-coded 3.20.1 in both PowerShell installers. Five modified files did not match their stored hashes. Unmodified extraction therefore failed before runtime install.
+
+Fixes:
+- Complete release manifest regenerated from actual v3.20.3 files; new resize tests, changelog and documentation included.
+- Runtime installer and builder read VERSION.json at launch and require matching SOURCE_MANIFEST version.
+- SHA-256 mismatch/missing files identify the exact path, rather than an ambiguous "extract old version again".
+- Existing local portable runtime is accepted only if BUILD_INFO collector version matches the extracted release; otherwise rebuild runs in the same folder.
+- All v3.20.2 resize, card height, live text settings, history and collector functions retained.
+
+Validation boundary: final ZIP content manifest and extraction/hash checks, fault injection, Python regression tests and package structure were tested on Linux. Windows PowerShell/Win32/live stream and first-time online runtime install remain UNVERIFIED.

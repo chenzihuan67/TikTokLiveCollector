@@ -1,0 +1,21 @@
+TikTok LIVE Collector v3.13.0 audit
+Date: 2026-10-04
+
+Purpose
+- Determine what protocol fields/methods change when a treasure amount reaches 1000.
+- Avoid converting unrelated protobuf values equal to 1000 into false treasure amounts.
+
+Safety / data-integrity rules
+- Analytical treasure amount still requires mapped positive Envelope diamondCount evidence or an existing exact-source recovery path with explicit monetary fields.
+- Generic all-method exact-1000 hits are diagnostics only.
+- Same TreasureBoxID lifecycle observations preserve the source payload snapshot before correlation and expose a before/after delta.
+- Correlated cleanup rows may display the previously proven amount, while source_observation records that the cleanup payload itself did not carry it.
+
+Validation
+- pytest: 9 passed
+- Python compilation: passed
+- synthetic Envelope diamondCount=1000 detection: passed
+- offline replay separation of confirmed 1000 vs generic candidate 1000: passed
+
+Field verification still required
+- Windows live session containing a visually confirmed 1000 treasure.

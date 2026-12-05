@@ -1,0 +1,24 @@
+TikTok LIVE Collector v3.18.7 - Member transparency / preview / path defaults
+
+Member projection appearance:
+- Six independently adjustable persisted 0..100 controls: idle_window_opacity, idle_background_opacity, idle_content_opacity, active_window_opacity, active_background_opacity, active_content_opacity.
+- All opacity defaults remain 100 to avoid altering existing users' displays unexpectedly.
+- No event -> idle appearance; actual popup card or held synthetic preview -> active appearance; automatically revert on expiry/clear.
+- Whole-window opacity through best-effort Windows user32 layered popup alpha with title TLC-MEMBER-<port>. Requires same-origin opener control token and targets only a uniquely titled Chrome_WidgetWin_1 popup. No external dependencies; doesn't change operator Chrome window.
+- Browser background/card opacity uses CSS, which alone DOES NOT reliably show the Windows desktop behind a fully opaque browser window. Per-pixel independent desktop alpha would require a custom transparent host, not guaranteed here.
+- Separate language, size, scale, VIP rules, repeat joins and history completion rules remain.
+
+Preview simulation:
+- The main member settings page can send TEST-only synthetic cases (first recorded, frequent, long-absent, returning, partial, unavailable and history-level) without live events or historical file mutations.
+- A rules-based simulation and forced visual preview are provided, with hold/clear controls. Preview is marked clearly and is not inserted into the backend feed, SQLite or archival log. Additional optional trigger types supported in the simulator.
+- Fixed a popup startup race: preview received before initial settings request can still be rendered with safe defaults.
+
+Path defaults:
+- If C:\TikTokLiveSettingFile\TikTokLiveCollector\data exists, new installs prefer it for existing Collector data and history database storage / scan defaults. If absent, the portable previous path is retained.
+- Previously saved explicit paths take precedence; an automatic check never creates the external folder or changes source files.
+
+Other:
+- Member popup now receives the correct same-origin HTTP control token for optional window-size persistence and native alpha setting; this avoids 403 responses on popup-only POSTs.
+- Full package always retains the original Collector, Chrome UI, gifts, treasure forensics, SQLite database and JS/source routines.
+
+VALIDATION: 53 Python regression tests (2 Windows-only tests skipped on Linux), Node VM idle/active/preview opacity test, all embedded JavaScript syntax checked, full ZIP file hashes verified. Native Win32 alpha and genuine Windows live broadcasting still NOT validated.

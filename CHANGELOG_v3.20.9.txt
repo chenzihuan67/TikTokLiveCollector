@@ -1,0 +1,26 @@
+v3.20.9 — 成员卡片的历史信息与设置
+
+成员投屏 → 卡片显示什么。精简触发文案仅影响事件措辞，历史选项可独立组合。文案示例使用正式格式化函数、模拟观众和已保存选项，在操作页查看全文；实际投屏按设置的字号、宽度及正文行数显示。可固定样卡测试实际布局。打开历史面板即读取历史。数字错误指出字段与范围，其余有效改动可自动保存。
+
+数据口径
+• 同一目标、稳定用户 ID 的已导入 clean 记录，排除当前直播间及当前采集会话。可识别的 room_id 按场去重。同一直播重启采集仍算一场，无法识别场次的文件不计作一场。能看到记录不等于知道完整到场率或观看时长。
+• 来访频率：最近 N 天观察到的场数，以及累计有记录的场数。N 沿用常客统计窗口。不要求每场都有入场事件。未记录到任何可识别场次时留白。
+• 近期互动：分别统计最近 N 天至少有一条评论或一条礼物记录的不同场数。同一场多条记录仅算一场；两类可重叠。单场横跨窗口边界时按各活动自身的时间判断。
+• 最早记录：库内最早观测日，使用日本时间，不推断真正首次到访。
+• 最近留言：显示历史原话及日期。最近留言可能来自更早一场；它与上次场次统计分别计算。
+• 上次记录时间与该场评论、礼物事件、宝箱观察数仍可分别开关；礼物事件数不是礼物个数、金额或消费额。
+• 汇总沿用已有只读 SQLite 用户索引查询和执行时间预算。调整统计天数时可直接用查询时最近 365 天的聚合重新计算，不写历史库。
+
+设计与研究
+Microsoft Xbox Accessibility Guideline 112（清楚且一致的菜单导航）
+https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112
+Fluent 2 Checkbox（独立多选与单选的区别）
+https://fluent2.microsoft.design/components/web/react/core/checkbox/usage
+GOV.UK Error message（字段错误及修正信息）
+https://design-system.service.gov.uk/components/error-message/
+YouTube Channel Activity（上下文中回看具体的公开评论）
+https://support.google.com/youtube/answer/9826490
+IBM SPSS RFM（最近时间与频率分开衡量；本版使用观测记录，不推算消费）
+https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=marketing-rfm-analysis
+
+验证：python -m unittest discover；node validate_member_fields_v329.cjs；node validate_member_form_v327.cjs；python validate_member_http_v329.py。docs/validation_v3.20.9 包含真实绘图函数的模拟画面。Windows 双屏、实播、实际 12 GB 档案负载和完整浏览器视觉检查尚未验证。

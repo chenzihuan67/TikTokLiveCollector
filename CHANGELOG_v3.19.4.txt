@@ -1,0 +1,13 @@
+TikTok LIVE Collector v3.19.4 — native positioning frame and Unicode nickname rendering
+
+- Added "Show positioning frame" / "Hide positioning frame" in the existing Member Display page.
+- When enabled, transparent native window draws a visible border and draggable translucent interior even if no VIP is present.
+- Drag inside to move; drag edges and corners to resize. Normal mode returns to fully clear pixels when empty.
+- No simulated entries, no archived events, no new external service, and no persistent positioning mode setting.
+- Positioning is UI-only state; genuine member alerts and historical lookups retain original behavior.
+
+- Member names now use a cached Unicode font fallback chain (Windows Emoji, Symbol, Chinese/Japanese fonts); no system-wide installation or bundled fonts.
+- Keeps original emoji, mathematical characters, Japanese text and unusual symbols; never translates or strips names for display.
+- Wraps grapheme clusters as units (flags, emoji with skin tones / ZWJ, variation selectors, combining marks), avoiding broken half-emoji at line boundaries.
+- Portable version includes one small stdlib/Pillow-only renderer helper; normal history/raw events are not altered.
+- Real Windows emoji drawing has not been validated on the user's desktop; availability of very new Unicode glyphs depends on installed Windows fonts.

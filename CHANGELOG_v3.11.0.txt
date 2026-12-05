@@ -1,0 +1,43 @@
+TikTok LIVE Collector v3.12.0 — Treasure Forensics / Evidence Hardening
+Release: 2026-10-03
+
+TREASURE CORRECTNESS
+- Corrected EnvelopeInfo semantics: field #5 diamondCount is the monetary amount;
+  field #6 peopleCount is headcount. Removed all Portal diamond+people arithmetic.
+- Removed promotion/people-only values from every "amount known" predicate.
+- Cleanup payloads with absent/default numeric fields remain unknown, never 0.
+- Same EnvelopeID lifecycle messages now preserve a previously observed positive amount
+  with explicit amount_evidence_msg_id / payload hash provenance.
+- Wire fallback parser-success suppression is MsgID-scoped instead of EnvelopeID-scoped,
+  so create/sent/update/cleanup messages from one box do not suppress each other.
+- Cross-method Portal recovery requires exact EnvelopeID plus an explicit positive amount
+  field. Generic JSON numbers and diagnostic promotion/people values cannot fabricate totals.
+
+TREASURE FORENSICS
+- Added dependency-free treasure_forensics.py for conservative protobuf wire decoding.
+- Added treasure_replay.py for live or compacted historical evidence.
+- Explicitly classifies WebcastGiftPanelUpdateMessage as non-treasure gift-panel/catalog update.
+- Unknown treasure-named messages retain exact bytes plus bounded protobuf field profiles;
+  generic numeric profile values are diagnostic-only.
+- Cleanup-without-amount triggers a bounded 180-second method census / evidence snapshot.
+- Portal raw context ring expanded to 15 minutes / 48 MiB / 16k messages.
+- Added treasure_health to session_ai/event_counts and canonical v3 status/summary.
+- Diagnostic bundles now auto-generate treasure_diagnosis.json.
+
+SOURCE / RELIABILITY
+- Removed active TikTok-Live-Connector Node and Browser DOM routes, their installer steps,
+  runtime dependencies and reconnect loops. Historical source names remain readable.
+- Core required capture is AUTH/ANON; PirateTok direct and TikFinity are optional observers.
+- Retained the patched TikTokLive 6.6.6 wheel so raw pre-parse websocket evidence is not lost.
+  A TikTokLive 7.x transport migration is intentionally separated from this field release.
+
+UI
+- Portal auxiliary value now displays recipient/people count, not legacy promotion value.
+- Treasure projection no longer treats promotion-only data as proof of a known amount.
+
+FIELD REPLAY
+- 2026-09-27 known treasure sample: one Envelope cleanup, zero positive amount frames;
+  verdict cleanup_only_upstream_gap. GiftPanel updates excluded.
+- 2026-09-30 bundle: short session has no Envelope; main session has one cleanup-only
+  Portal and zero positive amount frames. The two sessions yield no_envelope_observed /
+  cleanup_only_upstream_gap respectively.

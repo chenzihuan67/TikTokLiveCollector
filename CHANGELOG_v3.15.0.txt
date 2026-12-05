@@ -1,0 +1,28 @@
+TikTok LIVE Collector v3.15.0 ALL_CHANNELS
+
+Purpose
+- Stop serial one-channel-per-stream experiments. One launch tests every retained independent acquisition path in parallel.
+
+Parallel sources
+- AUTH TikTokLive 6.6.6 (when monitor login is enabled)
+- ANON TikTokLive 6.6.6 shadow
+- PirateTok live-py 0.2.0 direct WSS
+- PirateTok live-js 0.1.5
+- TikTok-Live-Connector 2.5.0 anonymous
+- TikTok-Live-Connector 2.5.0 authenticated (when monitor login is enabled)
+- Browser DOM observer
+- TikFinity local Events API
+
+Isolation policy
+- Only AUTH/ANON are required for core session health.
+- Every supplemental source is optional. Failure, missing dependency, blocking or reconnecting on one route does not stop another route.
+- Optional sources own their reconnect behavior; the GUI watchdog does not kill a quiet optional worker.
+
+Treasure amount policy
+- Positive mapped amount observations may enrich the canonical treasure entity.
+- v3.14 temporal exact-1000 diagnostics remain diagnostic only and are not promoted to amount.
+- Existing raw-wire Envelope fallback remains active.
+
+Installer
+- Python runtime remains exactly 3.12.10.
+- BUILD_ONCE optionally prepares portable Node.js + both Node libraries. Node preparation failure does not block core Collector.

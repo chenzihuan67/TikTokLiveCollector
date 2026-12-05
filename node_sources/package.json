@@ -1,0 +1,10 @@
+{
+  "name": "tiktok-live-collector-node-sources",
+  "version": "3.17.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "piratetok-live-js": "0.1.5",
+    "tiktok-live-connector": "2.5.0"
+  }
+}

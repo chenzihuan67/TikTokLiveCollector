@@ -1,0 +1,38 @@
+TikTok LIVE Collector v3.16.0 — audit summary
+
+CONFIRMED HISTORICAL REGRESSION
+- bk.zip v2.24.9 original source/test: Portal business_type=4 field#5=600 + field#6=400 => old total_spend_coins=1000.
+- v3.10 retains the behavior.
+- v3.11 removes the sum and treats field#6 conservatively as people_count.
+- Therefore “older versions could show 1000” has a concrete code/regression-test basis.
+
+CURRENT DESIGN
+- protocol_amount_coins remains positive mapped field#5.
+- business_type=4 additionally retains legacy_portal_total_coins=field#5+field#6 with compatibility provenance.
+- Both facts coexist; neither overwrites the other.
+- business_type!=4 never uses the legacy sum.
+
+REAL 2026-10-03 REPLAY
+- A real creation event contains business_type=1, diamond_count=20, people_count=16, display=1.
+- AUTH and PirateTok observed it; later events for the same EnvelopeID are cleanup with zero/missing amount.
+- v3.16 replay recovers protocol amount 20 and does NOT derive 36/1000.
+- No real captured 600+400 Portal creation payload was found in the currently supplied historical files; the 600+400 proof is original code + original regression fixture, not a claimed live capture.
+
+ONE-STREAM REPLAY
+- Node RAW_DATA records all protobuf messages, not only decoded Envelope events.
+- Corpus is reusable by treasure_replay.py, so parser/association hypotheses can be iterated offline after one live capture.
+
+FAILURE ISOLATION
+- AUTH/ANON remain core.
+- PirateTok Python/JS, Node anon/auth and TikFinity are optional observers.
+- Browser DOM is disabled by default.
+
+RELEASE GATE
+- Python compileall
+- current self_check_v3
+- resilience suite
+- treasure forensic/temporal/legacy tests
+- v3.16 parallel treasure tests
+- Node syntax/self-test
+- real 2026-10-03 replay
+- static-tree SHA-256 manifest verification

@@ -1,0 +1,93 @@
+TikTok LIVE Collector v3.8.0
+Release date: 2026-09-20
+
+PRIMARY GOAL
+============
+Expand the Collector from three routes into a one-click multi-implementation treasure
+collector without turning optional integrations into false health failures. Fix the
+v3.4.0 portable Node setup failure seen on Japanese Windows, and make treasure amount
+fusion explicitly prefer real positive evidence over proto3/default zero shells.
+
+What changed
+============
+
+1. Five local observation paths can now coexist
+- AUTH: TikTokLive 6.6.6 authenticated viewer route (only expected when configured).
+- ANON: TikTokLive 6.6.6 anonymous route.
+- DIRECT: PirateTok live-py 0.2.0 direct WSS route (required v3 route).
+- PirateTok JS 0.1.5: supplemental direct-WSS implementation (AUTO/optional).
+- TikTok-Live-Connector 2.5.0: supplemental Node webcast implementation (AUTO/optional).
+- TikFinity localhost Events API adapter is also launched as an AUTO/optional source;
+  it becomes useful automatically when TikFinity Desktop is present on port 21213.
+
+2. Optional-source health semantics
+- Not configured is not broken.
+- AUTH is excluded from the expected-source set when no monitor account is logged in.
+- PirateTok JS, TikTok-Live-Connector and TikFinity are supplemental AUTO sources.
+- Their disabled/not-installed/rate-limited/error states remain visible in Status Details
+  but do not lower Availability, Integrity or Completeness and do not create incidents.
+- Required AUTH/ANON/DIRECT failures remain prominent and still degrade overall health.
+
+3. v3.4.0 Node setup failure fixed
+- v3.4.0 could abort runtime setup while installing the isolated Node sources on Windows.
+- v3.8.0 uses a version-local portable Node.js 22.23.0 runtime and invokes npm through
+  that exact node.exe + npm-cli.js path; it never depends on system Node/npm/PATH.
+- The official Node ZIP is SHA-256 pinned before extraction.
+- Node integrations are supplemental: setup failure writes NODE_SOURCE_STATUS.json and
+  node_sources_setup.log, but can no longer prevent the proven Python Collector from
+  launching. A later launch automatically retries optional preparation.
+- A Node-side treasure self-check validates 64-bit ID preservation and amount=600 before
+  the source is marked ready.
+
+4. Treasure amount resolver upgraded for true multi-source evidence
+- A positive amount from any source can enrich a cleanup-only AUTH/ANON treasure entity.
+- Proto3/default zero from a preferred route is NOT treated as stronger evidence than an
+  explicit positive 600/1000 from an independent route.
+- Amount provenance is retained in amount_source / amount_candidates.
+- Conflicting positive amounts (for example 600 vs 1000) remain a CRITICAL integrity
+  conflict and are never silently hidden.
+- 64-bit TikTok IDs remain strings in Node adapters; JavaScript Number is not used for
+  envelope_id, room_id or user_id.
+
+5. Treasure missing-amount grace window
+- Cross-source delivery order can differ by seconds. A cleanup shell no longer creates a
+  permanent historical incident immediately.
+- Terminal treasure shells wait 8 seconds for another source to provide the amount.
+- If 600/1000 arrives during the grace window, the entity becomes complete without a
+  false TREASURE_AMOUNT_MISSING history marker.
+- Stop/replay forces final evaluation so a genuinely missing amount is still reported.
+
+6. Supplemental capture is treasure-focused
+- Node integrations subscribe to Envelope/Treasure/Chest events when the upstream event
+  enum exposes them; all-event fallback is used only if no treasure event name exists.
+- This keeps multi-source CPU/disk growth bounded while retaining the independent wheel.
+- TikFinity adapter stores local events and only promotes treasure-like events into CLEAN.
+
+7. Multi-source storage compaction extended
+- Existing v3.3 exact SHA-256 wire payload sharing remains unchanged.
+- Post-session gzip now also covers events_node_raw.jsonl and events_tikfinity_raw.jsonl,
+  in addition to DIRECT raw and remaining CLEAN streams.
+- Live capture remains independent per worker; compaction is still post-session only.
+
+8. GUI / diagnostics
+- Supplemental sources are shown directly under the required routes in the homepage
+  source panel and in Status Details.
+- Each optional source shows package/library, connection state, PID, event/envelope count,
+  amount-observation count and last reason when available.
+- Optional source absence is visually muted instead of generating the large health banner.
+
+9. Regression / replay acceptance
+- Offline self-check covers optional-source failure isolation, unconfigured AUTH semantics,
+  600 overriding a default-zero cleanup shell, 600-vs-1000 conflict detection, and the
+  treasure amount grace window.
+- The 2026-09-19 real AUTH+ANON session still replays with gift total 319 / 17,349 and
+  SQLite quick_check=ok.
+- Injecting two supplemental 600 observations for the two real cleanup-only envelope IDs
+  enriches both real treasure entities to 600 and clears active missing-amount incidents.
+
+One-click policy
+================
+- No system Python, Node.js, npm, Git, Docker, WSL, Redis or PATH changes are required.
+- Python and Node runtimes live under this Collector version directory.
+- Optional Node setup can fail independently without blocking the main Collector.
+- Delete the version directory to remove its runtimes; system environments are untouched.

@@ -1,0 +1,8 @@
+TikTok LIVE Collector v3.15.2
+
+- Browser DOM / Edge observer is disabled by default.
+- It is a known unsuccessful route in the target deployment and is no longer part of automatic all-channel startup.
+- Browser DOM implementation remains in the package for manual experiments only.
+- Source policy schema bumped to 6; policies created by v3.15.0 are migrated with browser_dom disabled.
+- AUTH, ANON, PirateTok Python, PirateTok JS, Node Connector anonymous/authenticated, TikFinity, and wire fallback remain available as applicable.
+- Python runtime remains 3.12.10.

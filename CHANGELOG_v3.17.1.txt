@@ -1,0 +1,10 @@
+TikTok LIVE Collector v3.17.1 — Post-Session Trim
+
+- Full raw/wire/preparse remain enabled while LIVE is active.
+- Finalized sessions now default to post-session trimming instead of permanent full forensic retention.
+- Removes generic wire_messages, websocket_messages_preparse, events_raw, and full sidecar raw streams after workers stop.
+- Retains canonical/CLEAN/SQLite/human exports plus targeted treasure_wire_watch, protocol_watch, and PirateTok treasure-only forensics.
+- Gzips direct_treasure_forensics after session end.
+- Adds evidence/retention_manifest.json with exact discarded files/bytes and failures.
+- Developer override: TLC_KEEP_FULL_RAW=1 restores permanent full-raw compaction for an explicit forensic run.
+- No change to live capture semantics, gift accounting, treasure entity rules, or wait-next-live lifecycle from v3.17.0.

@@ -1,0 +1,13 @@
+TikTok LIVE Collector v3.13.1 audit
+
+Scope: packaging/bootstrap-only hotfix on top of v3.13.0.
+
+Confirmed defect:
+- v3.12.1 used Python 3.12.10. During v3.13.0 release version replacement, the substring 3.12.1 inside `3.12.10` was rewritten, producing invalid runtime version `3.13.00`.
+- That generated a non-existent python.org URL and HTTP 404.
+
+Fix:
+- restore Python 3.12.10 portable runtime;
+- add official filename fallback and download sanity check;
+- dynamically locate python*._pth;
+- preserve all v3.13.0 collection and Treasure 1000 forensic logic.

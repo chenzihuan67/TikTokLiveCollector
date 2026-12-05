@@ -1,0 +1,12 @@
+TikTok LIVE Collector v3.9.0 — 2026-09-22
+
+- Python PirateTok direct worker now reconnects after normal returns and failures.
+- Replaced the broken PirateTok JS bootstrap path with an authenticated
+  TikTok-Live-Connector 2.5.0 route using the saved monitor session and RoomID.
+- Restored the gift-detail table: image, English/Japanese name, quantity,
+  unit diamonds, total diamonds and user.
+- Added canonical gift normalization from extended Node gift metadata.
+- Added offline regression guards for connector pins, source launch, reconnect
+  behavior and gift-column presence.
+- Preserved anonymous/authenticated primary isolation, exact raw evidence,
+  treasure provenance, grace-window enrichment and critical amount conflicts.

@@ -1,0 +1,7 @@
+v3.14.0 audit
+- pytest treasure/resilience/temporal diagnostics: 12 passed
+- self_check_v3.py: ok
+- Python source compile: ok
+- generated GUI JavaScript syntax: node --check ok
+- runtime version: Python 3.12.10 retained
+- temporal exact-1000 evidence is diagnostic-only and cannot modify treasure amount

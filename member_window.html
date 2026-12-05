@@ -1,0 +1,555 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok LIVE · Members</title>
+<style>
+:root{--scroll-gap:9px;color-scheme:dark;--bg:#0c1017;--panel:#1a2230;--line:#37465c;--text:#f6f8fc;--muted:#a9b8ca;--accent:#9cd3ff;--member-scale:1;--view-bg-opacity:1;--view-content-opacity:1}
+*{box-sizing:border-box}body{margin:0;background:rgba(12,16,23,var(--view-bg-opacity));color:var(--text);font-family:Segoe UI,'Yu Gothic UI','Microsoft YaHei',sans-serif}
+header{position:sticky;top:0;z-index:2;background:rgba(17,24,36,var(--view-bg-opacity));border-bottom:1px solid var(--line);padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.title{font-weight:800;font-size:calc(17px * var(--member-scale))}.sub{font-size:calc(11px * var(--member-scale));color:var(--muted);margin-top:2px}.state{font-size:calc(11px * var(--member-scale));color:var(--muted);text-align:right}
+header>div{opacity:var(--view-content-opacity)}
+html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}
+header{flex:0 0 auto}main#cards{padding:12px;display:flex;flex:1;min-height:0;overflow:hidden;flex-direction:column;justify-content:flex-end;gap:var(--scroll-gap);position:relative;scrollbar-width:none}main#cards[data-direction="down"]{justify-content:flex-start}
+.cardHolder{flex:0 0 auto;min-width:0;pointer-events:none;will-change:transform,opacity}.cardHolder .card{height:auto}
+.previewZone{flex:0 0 auto;max-height:35vh;overflow:hidden}.empty{position:fixed;top:43%;left:0;right:0;pointer-events:none}
+.cardHolder .detail{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card{background:rgba(26,34,48,var(--view-bg-opacity));opacity:var(--view-content-opacity);border:1px solid #52627a;border-radius:13px;padding:13px 15px;box-shadow:0 6px 26px #0003;position:relative;min-width:0}
+.card:first-child{border-color:#9bc4ff}.previewZone{margin:10px 12px 0;border:2px dashed #e9b65a;border-radius:12px;background:rgba(39,35,21,var(--view-bg-opacity));padding:9px;opacity:var(--view-content-opacity)}.previewZone .card{border-color:#e9b65a}.previewBanner{color:#ffdb8e;font-size:12px;font-weight:800;letter-spacing:.04em;margin:0 4px 8px}.who{font-weight:800;font-size:clamp(calc(16px * var(--member-scale)),calc(3.2vw * var(--member-scale)),calc(27px * var(--member-scale)));overflow-wrap:anywhere}.tag{display:inline-block;font-size:calc(11px * var(--member-scale));padding:3px 8px;border-radius:20px;background:#2d4160;color:#d9ebff;vertical-align:middle;white-space:nowrap}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:7px 0}.info{font-size:calc(13px * var(--member-scale));color:#d8e2ef;line-height:1.5}.detail{font-size:calc(12px * var(--member-scale));color:var(--muted);margin-top:6px;white-space:normal;overflow-wrap:anywhere}.empty{opacity:var(--view-content-opacity);color:var(--muted);padding:56px 16px;text-align:center;font-size:calc(14px * var(--member-scale))}
+@media(max-width:480px){header{padding:9px 11px}.title{font-size:calc(14px * var(--member-scale))}.who{font-size:calc(19px * var(--member-scale))}.card{padding:10px}}
+@media(max-width:360px){header{flex-wrap:wrap;gap:4px}.state{text-align:left}main{padding:7px}.card{padding:8px}}
+</style></head><body>
+<header><div><div id="title" class="title">注目の視聴者が来ました</div><div id="sub" class="sub">配信メンバー向けのお知らせ</div></div><div id="status" class="state"></div></header>
+<section id="previewZone" class="previewZone" style="display:none"><div id="previewBanner" class="previewBanner"></div><div id="previewCards"></div></section>
+<main id="cards"></main><div id="empty" class="empty"></div>
+<script>
+'use strict';
+const WORDS={
+ zh:{"categoryUnrecorded":"以前没查到他的记录","categoryLong":"好久没来了","categoryFrequent":"常来的观众","categoryReturning":"又来看直播了","categoryUnavailable":"以前的记录暂时查不到","lastSeen":"上次看到他：{date}{gap}","gap":"（约{days}天前）","lessDay":"（不到一天前）","freqText":"根据保存的记录，他以前来过{total}场直播，最近{days}天来了{recent}场。","freqUnknown":"以前来过多少场，还没有查清楚。","prevStats":"上次那场直播：评论{comments}条、送礼记录{gifts}条、宝箱相关记录{boxes}条。","prevStatsUnknown":"上次那场的互动信息不完整。","unknownValue":"不详","lastComment":"上次留言","uncertain":"这里只统计保存过的直播记录，可能有遗漏。","joinNumber":"这场直播第{n}次进来","action":"刚刚{action}","commentEvent":"评论","emoteEvent":"发表情","giftEvent":"送礼","likeEvent":"点赞","shareEvent":"分享直播","followEvent":"关注","treasureEvent":"参加宝箱活动","showTitle":"重要观众来了","sub":"给直播成员看的提醒","idle":"正在等符合条件的观众进来…","offline":"还没开始采集","live":"直播中","unknown":"以前没有查到他的记录，不代表真的第一次来。","noImport":"以前的直播记录还没导入。","historyError":"暂时查不到以前的记录。","historical":"以前的等级","level":"观众等级","fan":"粉丝团等级"},
+ en:{"categoryUnrecorded":"No earlier record found","categoryLong":"Back after a long time","categoryFrequent":"Regular viewer","categoryReturning":"Welcome back","categoryUnavailable":"Past records unavailable","lastSeen":"Last seen: {date}{gap}","gap":" (about {days} days ago)","lessDay":" (less than a day ago)","freqText":"Saved records show this viewer in {total} earlier streams, including {recent} in the last {days} days.","freqUnknown":"Their previous stream count is not known yet.","prevStats":"In that stream: {comments} comments, {gifts} gift records and {boxes} treasure-related records.","prevStatsUnknown":"Interaction details from that stream are incomplete.","unknownValue":"unknown","lastComment":"Last message","uncertain":"Only saved records are included. Some visits may be missing.","joinNumber":"Entered {n} times this stream","action":"Just {action}","commentEvent":"commented","emoteEvent":"sent an emoji","giftEvent":"sent a gift","likeEvent":"liked","shareEvent":"shared","followEvent":"followed","treasureEvent":"interacted with a treasure box","showTitle":"Important viewer alerts","sub":"For the streaming team","idle":"Waiting for viewers who meet your rules…","offline":"Collector not started","live":"LIVE","unknown":"No earlier record found. This does not prove it is their first visit.","noImport":"Past stream records have not been imported yet.","historyError":"Could not retrieve past records.","historical":"past level","level":"Viewer level","fan":"Fan club level"},
+ ja:{"categoryUnrecorded":"以前の記録が見つかりません","categoryLong":"以前にも参加","categoryFrequent":"常連さん","categoryReturning":"また来てくれました","categoryUnavailable":"過去の記録を確認できません","lastSeen":"前回確認したのは {date}{gap}","gap":"（約{days}日前）","lessDay":"（1日以内）","freqText":"記録では、これまで{total}回の配信に来ています。直近{days}日では{recent}回です。","freqUnknown":"過去に何回の配信に来たか、まだ分かりません。","prevStats":"前回の配信：コメント{comments}件、ギフトの記録{gifts}件、宝箱関連の記録{boxes}件。","prevStatsUnknown":"前回の配信での反応は、一部しか分かりません。","unknownValue":"不明","lastComment":"前回のコメント","uncertain":"保存された記録だけで判断しています。記録に抜けがあるかもしれません。","joinNumber":"今回の配信で{n}回目の入室","action":"{action}","commentEvent":"コメントしました","emoteEvent":"絵文字を送りました","giftEvent":"ギフトを贈りました","likeEvent":"いいねしました","shareEvent":"配信をシェアしました","followEvent":"フォローしました","treasureEvent":"宝箱に参加しました","showTitle":"注目の視聴者が来ました","sub":"配信メンバー向けのお知らせ","idle":"条件に合う視聴者を待っています…","offline":"収集開始前","live":"配信中","unknown":"以前の記録は見つかりません。初めて来たとは限りません。","noImport":"過去の配信記録はまだ取り込まれていません。","historyError":"過去の記録を確認できません。","historical":"過去のレベル","level":"視聴者レベル","fan":"ファンレベル"}};
+const TRIGGER_KINDS=new Set(['join','comment','emote_chat','gift','like','share','follow','treasure_box']);
+const canonicalKind=k=>k==='envelope'?'treasure_box':(['member','barrage','super_fan_join'].includes(k)?'join':k);
+// Popup may receive a manual preview before its initial async settings fetch.
+// Use a safe local snapshot for preview ONLY, never write it to the backend.
+const PREVIEW_DEFAULT={language:'ja',min_user_level:25,enable_fan_level:false,min_fan_level:10,
+ level_logic:'or',use_historical_level:false,show_previous_time:true,show_previous_stats:true,
+ show_user_level:true,show_fan_level:false,show_first_event:true,show_unknown_history:true,
+ long_absence_days:14,frequent_window_days:30,frequent_min_sessions:4,
+ category_unrecorded:true,category_long_absence:true,category_frequent:true,category_returning:true,
+ show_category:true,show_frequency:true,show_last_comment:false,
+ history_timeout_seconds:5,history_failure_mode:'suppress',trigger_kinds:['join'],
+ repeat_joins:true,duplicate_join_seconds:2,repeat_on_trigger:false,repeat_cooldown_seconds:60,
+ duration_seconds:12,max_cards:3,refresh_on_activity:false,display_scale:100,
+ duration_rules:[{level:40,seconds:24},{level:35,seconds:18},{level:25,seconds:12}],
+ scroll_direction:'up',scroll_animation_ms:520,scroll_gap_px:9,
+ idle_window_opacity:100,idle_background_opacity:0,idle_content_opacity:100,
+ active_window_opacity:100,active_background_opacity:0,active_content_opacity:100};
+const IS_NATIVE_ENGINE=new URLSearchParams(location.search).has('native_engine');
+const memberHost=()=>window.opener||(IS_NATIVE_ENGINE?window.parent:null);
+let preview=null,config=null,cursor=null,epoch=null,session='',seen=new Map(),visible=new Map(),alertQueue=[],alertSerial=0,nextDisplayAt=0,scrollTestTimers=[],scrollTestSettings=null,historyCache=new Map(),pending=new Map(),historyQueue=[],activeHistory=0,loopRunning=false,lastConfigAt=0,lastActivityAt=0,displayGeneration=0,historyFailures=0;
+const t=k=>(WORDS[config?.language]||WORDS.ja)[k]||k;
+const $=id=>document.getElementById(id);
+// A unique popup title allows the Windows backend to change opacity without
+// affecting an operator's ordinary Chrome or Edge windows.
+document.title='TLC-MEMBER-'+location.port+' · TikTok LIVE';
+let popupControlToken='',nativeLastRequested=null,nativeRequestActive=false,nativeRequestTarget=null;
+function queueNativeOpacity(value){
+ if(IS_NATIVE_ENGINE||!popupControlToken)return;
+ const target=Math.max(0,Math.min(100,Math.round(Number(value)||0)));
+ if(nativeLastRequested===target||nativeRequestTarget===target)return;
+ nativeRequestTarget=target;
+ if(nativeRequestActive)return;
+ nativeRequestActive=true;
+ (async()=>{try{
+   while(nativeRequestTarget!==null){
+     const v=nativeRequestTarget;nativeRequestTarget=null;
+     try{
+       const r=await fetch('/api/member/window-opacity',{method:'POST',cache:'no-store',
+         headers:{'Content-Type':'application/json','X-TLC-Control-Token':popupControlToken},
+         body:JSON.stringify({opacity:v})});const data=await r.json();
+       nativeLastRequested=data.ok?v:null;
+     }catch(_){nativeLastRequested=null}
+   }
+ }finally{nativeRequestActive=false}})();
+}
+function updateOpacity(){
+ const display=scrollTestSettings||(preview&&preview.until>Date.now()?preview.settings:config);
+ if(!display)return;
+ const active=visible.size>0||alertQueue.length>0||!!(preview&&preview.until>Date.now());
+ const state=active?'active':'idle',n=k=>Math.max(0,Math.min(100,Number(display[state+'_'+k+'_opacity']??100)));
+ document.documentElement.dataset.displayState=state;
+ document.documentElement.style.setProperty('--view-bg-opacity',String(n('background')/100));
+ document.documentElement.style.setProperty('--view-content-opacity',String(n('content')/100));
+ queueNativeOpacity(n('window'));
+}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+async function json(url,options){const r=await fetch(url,{cache:'no-store',...options});const d=await r.json();if(!r.ok)throw Error(d.error||r.status);return d}
+function localizedDate(s){if(!s)return '';let d=new Date(s);return Number.isFinite(d.getTime())?d.toLocaleString(config.language==='ja'?'ja-JP':config.language==='en'?'en-US':'zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):String(s).replace('T',' ').slice(0,19)}
+function isTriggerKind(kind){const k=canonicalKind(kind);return TRIGGER_KINDS.has(k)&&Array.isArray(config?.trigger_kinds)&&config.trigger_kinds.includes(k)}
+function eventLabel(k){const words={join:'join',comment:'commentEvent',emote_chat:'emoteEvent',gift:'giftEvent',like:'likeEvent',share:'shareEvent',follow:'followEvent',treasure_box:'treasureEvent'};return t(words[canonicalKind(k)]||'activity')}
+function qualify(v){const lvl=Number.isFinite(v.level)?v.level:null,fan=Number.isFinite(v.fan)?v.fan:null,passUser=lvl!==null&&lvl>=config.min_user_level; if(!config.enable_fan_level)return passUser;const passFan=fan!==null&&fan>=config.min_fan_level;return config.level_logic==='and'?passUser&&passFan:passUser||passFan}
+function updateHeader(state){
+ const display=scrollTestSettings||(preview&&preview.until>Date.now()?preview.settings:config);
+ if(!display)return;
+ const saved=config;config=display;
+ document.documentElement.style.setProperty('--member-scale',String((display.display_scale||100)/100));
+ document.documentElement.lang=display.language==='zh'?'zh-CN':display.language;
+ $('title').textContent=t('showTitle');$('sub').textContent=t('sub');$('status').textContent=state==='running'||state==='reconnecting'?t('live'):t('offline');
+ config=saved;
+}
+function phrase(key,values={}){
+ // Localized, ready-to-read sentences; no database field labels on the member screen.
+ return t(key).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??''));
+}
+function friendlyGap(days){
+ if(days===null||days===undefined||!Number.isFinite(Number(days)))return '';
+ const n=Math.max(0,Number(days));
+ return n<1?t('lessDay'):phrase('gap',{days:Math.max(1,Math.round(n))});
+}
+function recordedCount(n){
+ return Number.isFinite(Number(n))&&n!==null&&n!==undefined?String(n):t('unknownValue');
+}
+function earlierGift(h,stamp){
+ const day=h?.mca?.first_day,ms=Date.parse(stamp);
+ if(!day||!Number.isFinite(ms))return '';
+ return h.mca.first_end&&h.mca.first_end<new Date(ms+9*3600000).toISOString().slice(0,-1)?day:'';
+}
+function cardHTML(v){
+ const h=v.history||{},last=h.last_visit,parts=[];
+ if(config.show_category){
+  const k={unrecorded:'categoryUnrecorded',long_absence:'categoryLong',frequent:'categoryFrequent',returning:'categoryReturning',unavailable:'categoryUnavailable'}[v.category];
+  if(k&&(config.show_unknown_history||!['unrecorded','unavailable'].includes(v.category)))parts.push(`<div class="row"><span class="tag">${esc(t(k))}</span>${v.frequentAlso&&v.category==='long_absence'?`<span class="tag">${esc(t('categoryFrequent'))}</span>`:''}</div>`);
+ }
+ if(config.show_previous_time){
+  if(h.not_initialized&&config.show_unknown_history)parts.push(`<div class="detail">${esc(t('noImport'))}</div>`);
+  else if(h.error&&config.show_unknown_history)parts.push(`<div class="detail">${esc(t('historyError'))}</div>`);
+  else if(h.found&&last){
+   const date=localizedDate(last.last_seen);
+   if(date)parts.push(`<div class="detail">${esc(phrase('lastSeen',{date,gap:friendlyGap(h.days_since)}))}</div>`);
+  }else if(config.show_unknown_history)parts.push(`<div class="detail">${esc(t('unknown'))}</div>`);
+ }
+   if(config.show_previous_stats&&last){
+    const c=[last.comments,last.gifts,last.treasure_observations];
+    const key=c.every(x=>x===null||x===undefined)?'prevStatsUnknown':'prevStats';
+    parts.push(`<div class="detail">${esc(phrase(key,{comments:recordedCount(c[0]),gifts:recordedCount(c[1]),boxes:recordedCount(c[2])}))}</div>`);
+   }
+ if(config.show_frequency&&h.found){
+  const known=h.past_sessions!==null&&h.past_sessions!==undefined&&h.recent_sessions!==null&&h.recent_sessions!==undefined;
+  if(config.show_total_frequency===false||config.show_recent_frequency===false){
+   const val=config.show_total_frequency!==false?h.past_sessions:config.show_recent_frequency!==false?h.recent_sessions:null;
+   const total=config.show_total_frequency!==false,days=h.recent_window_days??config.frequent_window_days;
+   if(val!=null)parts.push('<div class="detail">'+esc(({ja:total?'通算'+val+'配信':'過去'+days+'日で'+val+'配信',zh:total?'累计'+val+'场':'近'+days+'天有'+val+'场',en:total?val+' streams overall':val+' streams in '+days+' days'})[config.language])+'</div>');
+  }else parts.push(`<div class="detail">${esc(known?phrase('freqText',{total:recordedCount(h.past_sessions),recent:recordedCount(h.recent_sessions),days:recordedCount(h.recent_window_days??config.frequent_window_days)}):t('freqUnknown'))}</div>`);
+ }
+ if(config.show_interaction_sessions&&h.recent_window_days){
+  const days=h.recent_window_days,c=h.recent_comment_sessions,g=h.recent_gift_sessions,items=[];
+  if(c>0)items.push(({ja:c+'配信でコメント',zh:c+'场有评论',en:c+' streams with comments'})[config.language]);
+  if(g>0)items.push(({ja:g+'配信でギフト',zh:g+'场有送礼',en:g+' streams with gifts'})[config.language]);
+  if(items.length)parts.push('<div class="detail">'+esc(({ja:'過去'+days+'日',zh:'近'+days+'天',en:'Last '+days+' days'})[config.language]+' · '+items.join('、'))+'</div>');
+ }
+ if(config.show_first_observed&&h.first_observed)parts.push('<div class="detail">'+esc(({ja:'最初の参加記録',zh:'最早活动记录',en:'First observed'})[config.language]+' · '+localizedDate(h.first_observed))+'</div>');
+ const obj=h.mca?.allocation;
+ if(config.show_mca_object&&obj&&earlierGift({mca:{first_day:obj.day,first_end:obj.end}},v.time)){
+  const suffix=({ja:obj.object+'にギフト',zh:'送礼归属 '+obj.object,en:'Gifts for '+obj.object})[config.language];
+  parts.push('<div class="detail">'+esc(obj.day.replace(/-/g,'/')+' '+obj.mode+' · '+suffix)+'</div>');
+ }
+ const giftDay=config.show_mca_activity&&earlierGift(h,v.time);
+ if(giftDay)parts.push('<div class="detail">'+esc(({zh:giftDay+' 送过礼物',ja:giftDay.replace(/-/g,'/')+' にギフト',en:'Gift on '+giftDay})[config.language])+'</div>');
+ if(config.show_last_comment&&h.latest_comment)parts.push(`<div class="detail">${esc(t('lastComment'))}：${esc(h.latest_comment)}</div>`);
+ if(config.show_unknown_history&&h.coverage!=='verified'&&!h.error&&!h.not_initialized&&h.found)parts.push(`<div class="detail">${esc(t('uncertain'))}</div>`);
+ const lvl=config.show_user_level&&v.level!==null?`<span class="tag">${esc(t('level'))} ${esc(v.level)}${v.historyLevel?' · '+esc(t('historical')):''}</span>`:'';
+ const fan=config.show_fan_level&&v.fan!==null?`<span class="tag">${esc(t('fan'))} ${esc(v.fan)}</span>`:'';
+ const action=v.kind==='join'?phrase('joinNumber',{n:v.joinCount||1}):phrase('action',{action:eventLabel(v.kind)});
+ return `<article class="card">${v.isTest?`<div class="previewBanner">${esc(({zh:'模拟入场 · TEST',ja:'テスト入室 · TEST',en:'Sample arrival · TEST'}[config.language]||'TEST'))}</div>`:''}<div class="who" data-avatar-uid="${esc(v.isTest?'':v.uid)}">${esc(v.nickname||({ja:'視聴者',zh:'观众',en:'Viewer'}[config.language]))}</div><div class="row">${lvl}${fan}</div>${config.show_first_event?`<div class="info">${esc(action)} · ${esc(localizedDate(v.time||new Date().toISOString()))}</div>`:''}${parts.join('')}</article>`;
+}
+function renderPreview(){
+ const zone=$('previewZone');
+ if(!preview||preview.until<=Date.now()){preview=null;zone.style.display='none';$('previewCards').innerHTML='';return;}
+ const original=config;config=preview.settings;
+ zone.style.display='block';zone.style.setProperty('--member-scale',String((config.display_scale||100)/100));
+ zone.lang=config.language==='zh'?'zh-CN':config.language;
+ const banner={zh:'这是模拟画面，不是真人进房，也不会计入直播数据。',ja:'これはテスト表示です。実際の入室ではなく、配信データにも残りません。',en:'This is only a test. No real viewer entered, and nothing is added to live records.'}[config.language]||'TEST';
+ $('previewBanner').textContent=banner;
+ $('previewCards').innerHTML=cardHTML(preview.card);
+ config=original;
+}
+// One visual notification per confirmed entrance, never one per user.
+// A burst is buffered in-memory only; history DB and session archive never receive it.
+function alertDuration(level,settings=config){
+ const n=Number(level),fallback=Number(settings?.duration_seconds)||12;
+ if(Number.isFinite(n)&&level!==null&&level!==undefined){
+   const rules=[...(Array.isArray(settings?.duration_rules)?settings.duration_rules:[])].sort((a,b)=>b.level-a.level);
+   for(const r of rules)if(n>=Number(r.level))return Math.max(2,Math.min(120,Number(r.seconds)||fallback));
+ }
+ return Math.max(2,Math.min(120,fallback));
+}
+function queueAlert(v){
+ v.alertId=String(++alertSerial);v.until=null;
+ alertQueue.push(v);render();
+}
+function animationDuration(){const settings=scrollTestSettings||config;return Math.max(120,Math.min(2000,Number(settings?.scroll_animation_ms)||520));}
+function renderCards(cards){
+ const root=$('cards'),settings=scrollTestSettings||config;
+ if(!root||!settings)return;
+ const dir=settings.scroll_direction==='down'?'down':'up',ms=animationDuration();
+ root.dataset.direction=dir;
+ root.style.setProperty('--scroll-gap',Math.max(0,Math.min(30,Number(settings.scroll_gap_px)||0))+'px');
+ const order=dir==='down'?[...cards].reverse():cards;
+ const rects=new Map([...root.children].map(el=>[el.dataset.alertId,el.getBoundingClientRect()]));
+ const existing=new Map([...root.children].map(el=>[el.dataset.alertId,el]));
+ const keep=new Set(order.map(v=>v.alertId));
+ for(const el of [...root.children])if(!keep.has(el.dataset.alertId)){
+   const r=el.getBoundingClientRect();el.remove();
+   if(r.width&&r.height){
+     const ghost=el.cloneNode(true);ghost.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:5;pointer-events:none;`;
+     document.body.appendChild(ghost);
+     const distance=dir==='down'?23:-23;
+     if(ghost.animate){const fx=ghost.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:`translateY(${distance}px)`}],{duration:ms,fill:'forwards',easing:'ease-in'});fx.onfinish=()=>ghost.remove();}
+     else ghost.remove();
+     setTimeout(()=>ghost.remove(),ms+120); // Never leak detached animation nodes.
+   }
+ }
+ const added=[];
+ for(const v of order){
+   let el=existing.get(v.alertId);
+   if(!el){el=document.createElement('div');el.className='cardHolder';el.dataset.alertId=v.alertId;added.push(el)}
+   el.style.zoom=String(v.fitZoom||1);
+   const html=cardHTML(v);if(el._lastHTML!==html){el.innerHTML=html;el._lastHTML=html;}
+   root.appendChild(el);
+ }
+ for(const el of root.children){
+   const before=rects.get(el.dataset.alertId),after=el.getBoundingClientRect();
+   if(added.includes(el)){
+     if(el.animate)el.animate([{transform:`translateY(${dir==='down'?-36:36}px)`,opacity:0},{transform:'translateY(0)',opacity:1}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});
+   }else if(before){
+     const delta=before.top-after.top;
+     if(Math.abs(delta)>1&&el.animate)el.animate([{transform:`translateY(${delta}px)`},{transform:'translateY(0)'}],{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});
+   }
+ }
+}
+function measureAlert(v,settings){
+ const root=$('cards');if(!root||root.clientHeight<1)return {height:0,space:Infinity};
+ const probe=document.createElement('div');probe.className='cardHolder';
+ probe.style.cssText='position:absolute;top:-20000px;left:12px;visibility:hidden;pointer-events:none;';
+ const width=root.clientWidth-24;probe.style.width=Math.max(180,width)+'px';
+ const saved=config;if(scrollTestSettings)config=settings;
+ probe.innerHTML=cardHTML(v);if(scrollTestSettings)config=saved;
+ root.appendChild(probe);const height=probe.getBoundingClientRect().height;probe.remove();
+ const remaining=[...visible.values()].reduce((total,x)=>{
+   const el=[...root.children].find(el=>el.dataset.alertId===x.alertId);
+   return total+(el?el.getBoundingClientRect().height:0);
+ },0);
+ const gap=Math.max(0,Math.min(30,Number(settings.scroll_gap_px)||0));
+ return {height,space:Math.max(1,root.clientHeight-remaining-gap*visible.size-4),total:root.clientHeight};
+}
+function render(){
+ if(!config&&!preview)return;
+ const now=Date.now(),settings=scrollTestSettings||config;
+ if(!settings)return;
+ for(const [id,v] of visible)if(v.until<=now)visible.delete(id);
+ const limit=Math.max(1,Math.min(7,Number(settings.max_cards)||3));
+ if(alertQueue.length&&now>=nextDisplayAt&&visible.size<limit){
+   const candidate=alertQueue[0],need=measureAlert(candidate,settings);
+   // Never push a fully readable alert off-screen before its own timer expires.
+   if(visible.size===0||need.height<=need.space){
+     const v=alertQueue.shift(),ms=animationDuration();
+     if(visible.size===0&&need.total>0&&need.height>need.total-4)
+       v.fitZoom=Math.max(.48,(need.total-4)/need.height);
+     const seconds=v.isTest&&v.quickTest?Math.max(3,Math.min(6,Math.round(alertDuration(v.level,settings)/5))):alertDuration(v.level,settings);
+     v.at=now;v.until=now+ms+seconds*1000;
+     visible.set(v.alertId,v);
+     nextDisplayAt=now+ms+100;
+   }
+ }
+ const original=config;
+ if(scrollTestSettings)config=scrollTestSettings;
+ const cards=[...visible.values()];
+ renderCards(cards);
+ $('empty').style.display=cards.length||alertQueue.length?'none':'block';$('empty').textContent=t('idle');
+ renderPreview();updateOpacity();publishNativeFrame();
+ if(scrollTestSettings)config=original;
+ if(scrollTestSettings&&!scrollTestTimers.length&&!alertQueue.some(x=>x.isTest)&&![...visible.values()].some(x=>x.isTest))scrollTestSettings=null;
+}
+function clearScrollTest(){
+ for(const timer of scrollTestTimers)clearTimeout(timer);scrollTestTimers=[];
+ alertQueue=alertQueue.filter(v=>!v.isTest);
+ for(const [id,v] of visible)if(v.isTest)visible.delete(id);
+ scrollTestSettings=null;
+ render();
+}
+function runScrollTest(payload){
+ clearScrollTest();preview=null;
+ const settings={...PREVIEW_DEFAULT,...(config||{}),...(payload?.settings||{})};
+ scrollTestSettings=settings;
+ const names={zh:['优翔','贝贝','小满','阿龙','月见','小树'],ja:['優翔','ベイ','さくら','リュウ','月見','こはる'],en:['Yusho','Bey','Sakura','Ryu','Tsukimi','Koharu']}[settings.language]||['VIP1','VIP2','VIP3','VIP4','VIP5','VIP6'];
+ const levels=[25,35,40,32,45,28],scenarios=['unrecorded','frequent','long_absence','returning','frequent','long_absence'];
+ const quick=payload?.quick!==false;
+ // The burst is just six local, read-only samples and never touches the feed or SQLite.
+ for(let i=0;i<6;i++){
+   const timer=setTimeout(()=>{
+     scrollTestTimers=scrollTestTimers.filter(x=>x!==timer);
+     const h=syntheticHistory(scenarios[i],settings),type=classifyHistory(h);
+     queueAlert({uid:'TEST_'+i,nickname:names[i],level:levels[i],fan:12,historyLevel:false,history:h,
+       category:type.category,frequentAlso:type.frequentAlso,kind:'join',time:new Date().toISOString(),
+       joinCount:i===4?2:1,isTest:true,quickTest:quick});
+   },i*850);
+   scrollTestTimers.push(timer);
+ }
+ updateHeader(lastCollectorState);render();return {shown:true,reason:'scroll_sequence',count:6};
+}
+// Entire preview is browser-only. It must never enter seen/visible, the
+// Collector feed, an HTTP write route, the source archives, or SQLite.
+function syntheticHistory(scenario,cfg){
+ const now=Date.now(),days={unrecorded:0,returning:2,frequent:1,long_absence:Math.max(40,cfg.long_absence_days+5),partial:3,historical:2,unavailable:0}[scenario]??2;
+ if(scenario==='unavailable')return {found:false,error:'simulated history failure'};
+ if(scenario==='unrecorded')return {found:false,days_since:null,past_sessions:0,recent_sessions:0};
+ const past=scenario==='frequent'?Math.max(cfg.frequent_min_sessions+5,10):scenario==='long_absence'?12:3;
+ const recent=scenario==='frequent'?Math.max(cfg.frequent_min_sessions+2,7):1;
+ const last=new Date(now-days*86400000).toISOString();
+ return {found:true,days_since:days,past_sessions:past,recent_sessions:recent,
+  recent_window_days:cfg.frequent_window_days,recent_user_level:35,recent_fan_level:20,
+  latest_comment:scenario==='partial'?null:'また見に来ます！',
+  last_visit:scenario==='partial'?{last_seen:last,comments:null,gifts:null,treasure_observations:null}:
+   {last_seen:last,comments:8,gifts:2,treasure_observations:1}};
+}
+function previewMessage(payload){
+ const base={...PREVIEW_DEFAULT,...(config||{})},raw=payload?.settings||{},cfg={...base};
+ // Accept only known setting fields, never apply them to actual settings.
+ for(const k of Object.keys(base))if(Object.prototype.hasOwnProperty.call(raw,k))cfg[k]=raw[k];
+ const kind=canonicalKind(String(payload?.kind||'join')),
+       scenario=String(payload?.scenario||'returning'),force=payload?.force===true,
+       numeric=x=>x===null||x===undefined||x===''?null:(Number.isFinite(Number(x))?Number(x):null),
+       u={level:numeric(payload?.level),fan:numeric(payload?.fan)};
+ const h=syntheticHistory(scenario,cfg);
+ const original=config;config=cfg;
+ let reason='',category='unrecorded',frequentAlso=false,historicalLevel=false;
+ try{
+  if(!force&&(!TRIGGER_KINDS.has(kind)||!isTriggerKind(kind)))reason='trigger_disabled';
+  let liveEligible=qualify(u),effectiveLevel=u.level,effectiveFan=u.fan;
+  if(!liveEligible&&cfg.use_historical_level&&(u.level===null||(cfg.enable_fan_level&&u.fan===null))){
+   effectiveLevel??=h.recent_user_level??null;effectiveFan??=h.recent_fan_level??null;
+   if(qualify({level:effectiveLevel,fan:effectiveFan})){historicalLevel=true;liveEligible=true;}
+  }
+  if(!force&&!reason&&!liveEligible)reason='level_below_threshold';
+  if(h.error){category='unavailable';if(!force&&!reason&&cfg.history_failure_mode!=='show_unavailable')reason='history_suppressed';}
+  else {const type=classifyHistory(h);category=type.category;frequentAlso=type.frequentAlso;
+    if(!force&&!reason&&!categoryAllowed(category))reason='category_disabled';}
+  if(reason){preview=null;render();return {shown:false,reason,category};}
+  const now=Date.now(),hold=payload?.hold===true;
+  preview={settings:cfg,until:hold?Infinity:now+Math.max(2,Number(cfg.duration_seconds)||12)*1000,
+    card:{uid:'TEST_ONLY',nickname:String(payload?.nickname||({zh:'测试观众',ja:'テスト視聴者',en:'Test viewer'}[cfg.language]||'Test viewer')).slice(0,80),
+      level:effectiveLevel,fan:effectiveFan,historyLevel:historicalLevel,history:h,
+      category,frequentAlso,kind,time:new Date(now).toISOString(),
+      joinCount:Math.max(1,Math.min(999,Number(payload?.joinCount)||1)),at:now}};
+ }finally{config=original;}
+ updateHeader(lastCollectorState);render();return {shown:true,reason:force?'forced_visual_preview':'rules_passed',category};
+}
+function sendPreviewMessageResult(requestId,result){
+ try{if(memberHost())memberHost().postMessage({kind:'tlc-member-preview-result',requestId,...result},location.origin)}catch(_){}
+}
+window.addEventListener('message',ev=>{
+ if(ev.origin!==location.origin||ev.source!==memberHost())return;
+ const msg=ev.data||{};
+ if(msg.kind==='tlc-member-control-token'){popupControlToken=String(msg.token||'');nativeLastRequested=null;updateOpacity();publishNativeFrame();}
+ else if(msg.kind==='tlc-member-preview'){
+  const result=msg.payload?.mode==='scroll_sequence'?runScrollTest(msg.payload):previewMessage(msg.payload||{});sendPreviewMessageResult(msg.requestId,result);
+ }else if(msg.kind==='tlc-member-preview-clear'){
+  preview=null;clearScrollTest();updateHeader(lastCollectorState);render();sendPreviewMessageResult(msg.requestId,{shown:false,reason:'cleared'});
+ }
+});
+function reportPreviewReady(){
+ try{if(memberHost())memberHost().postMessage({kind:'tlc-member-preview-ready'},location.origin)}catch(_){}
+}
+reportPreviewReady();
+// The invisible member logic engine continues to apply the *existing* priority
+// history, dedupe, trigger, repeat-join and queue rules. Only the final display
+// projection is sent to a genuine Win32 per-pixel-alpha window. No DB writes.
+let lastNativeFrame='',nativeFrameBusy=false,nativeFramePending='',lastNativeSendAt=0;
+function nativeCardInfo(card,id){
+ const txt=(sel)=>Array.from(card.querySelectorAll(sel)).map(x=>x.textContent.trim()).filter(Boolean);
+ return {id:String(id),name:txt('.who')[0]||'',tags:txt('.tag'),
+   lines:txt('.info,.detail'),test:!!card.querySelector('.previewBanner')};
+}
+function publishNativeFrame(){
+ if(!IS_NATIVE_ENGINE||!popupControlToken||!config)return;
+ const settings=scrollTestSettings||(preview&&preview.until>Date.now()?preview.settings:config);
+ const cards=Array.from(document.querySelectorAll('#cards > .cardHolder')).map(node=>{
+   const card=node.querySelector('.card');return card?nativeCardInfo(card,node.dataset.alertId):null;
+ }).filter(Boolean);
+ const pnode=$('previewCards').querySelector('.card');
+ const tests=pnode&&$('previewZone').style.display!=='none'
+   ?[{...nativeCardInfo(pnode,'test-only-preview'),test:true}]:[];
+ const frame={cards,preview:tests,settings};
+ const raw=JSON.stringify(frame);
+ if((raw===lastNativeFrame&&Date.now()-lastNativeSendAt<4000)||raw===nativeFramePending)return;
+ nativeFramePending=raw;
+ if(nativeFrameBusy)return;
+ nativeFrameBusy=true;
+ (async()=>{try{
+   while(nativeFramePending){
+     const next=nativeFramePending;nativeFramePending='';
+     try{const r=await fetch('/api/member/native/frame',{method:'POST',cache:'no-store',
+       headers:{'Content-Type':'application/json','X-TLC-Control-Token':popupControlToken},body:next});
+       if(!r.ok)throw Error('native frame rejected');lastNativeFrame=next;lastNativeSendAt=Date.now();
+     }catch(_){lastNativeFrame='';}
+   }
+ }finally{nativeFrameBusy=false}})();
+}
+function historyKey(uid,target,room,collectorSession){
+ return JSON.stringify([uid,target,room,collectorSession,config.frequent_window_days||30,config.mca_revision??null,seen.get(uid)?.handle||'']);
+}
+function enqueueHistory(uid,target,room,collectorSession){
+ const key=historyKey(uid,target,room,collectorSession),prior=historyCache.get(key),now=Date.now();
+ const u=seen.get(uid),high=(u&&Number.isFinite(u.level)&&u.level>=config.min_user_level);
+ const ttl=high?900000:300000;
+ if(prior&&now-prior.at<ttl&&prior.data&&!prior.data.error)return Promise.resolve(prior.data);
+ if(pending.has(key))return pending.get(key);
+ if(historyQueue.length>=250){historyFailures++;return Promise.resolve({error:'history query backlog'});}
+ let resolveFn;const promise=new Promise(resolve=>resolveFn=resolve);
+ pending.set(key,promise);
+ // These are all eligible member-screen lookups: dispatch ahead of ordinary
+ // history browsing without blocking the Collector receiver.
+ historyQueue.push({uid,target,room,collectorSession,handle:u?.handle,key,resolveFn,gen:displayGeneration});
+ drainHistory();return promise;
+}
+function drainHistory(){
+ while(activeHistory<2&&historyQueue.length){const job=historyQueue.shift();activeHistory++;
+ (async()=>{
+   let data=null,controller=typeof AbortController==='function'?new AbortController():null;
+   const timer=setTimeout(()=>{if(controller)controller.abort()},(config.history_timeout_seconds||5)*1000);
+   try{
+     const q='/api/member/profile?uid='+encodeURIComponent(job.uid)
+       +(job.handle?'&handle='+encodeURIComponent(job.handle):'')
+       +(job.target?'&target='+encodeURIComponent(job.target):'')
+       +(job.room?'&exclude_room='+encodeURIComponent(job.room):'')
+       +(job.collectorSession?'&exclude_session='+encodeURIComponent(job.collectorSession):'')
+       +'&window_days='+encodeURIComponent(config.frequent_window_days||30);
+     data=await json(q,controller?{signal:controller.signal}:undefined);
+   }catch(e){data={error:String(e.message||e),found:false};historyFailures++}
+   finally{clearTimeout(timer)}
+   if(job.gen===displayGeneration&&data&&!data.error)historyCache.set(job.key,{data,at:Date.now()});
+   pending.delete(job.key);job.resolveFn(data||{error:'unknown'});
+   activeHistory--;drainHistory();
+ })();}
+}
+function uniqueJoin(u,e){
+ const room=String(e.room_id||u.room||''),msg=String(e.msg_id||''),now=Date.now();
+ const kind=String(e.kind||'join');
+ if(!u.recentJoinIds)u.recentJoinIds=new Map();
+ const key=room+'|'+msg;
+ if(msg&&u.recentJoinIds.has(key))return false;
+ const elapsed=now-(u.lastJoinAt||0),fallback=(config.duplicate_join_seconds||0)*1000;
+ // A VIP barrage/member notice and a JoinEvent may describe one arrival,
+ // even when their message IDs differ. Do not treat them as two entrances.
+ const special=kind==='barrage'||kind==='member'||kind==='super_fan_join';
+ const prevSpecial=['barrage','member','super_fan_join'].includes(u.lastJoinKind);
+ if(fallback>0&&u.lastJoinAt&&elapsed>=0&&elapsed<fallback&&
+    ((!msg||!u.lastJoinId)||(special!==prevSpecial)))return false;
+ u.lastJoinAt=now;u.lastJoinId=msg;u.lastJoinKind=kind;
+ u.joinCount=(u.joinCount||0)+1;
+ if(msg){u.recentJoinIds.set(key,now);if(u.recentJoinIds.size>150)u.recentJoinIds.delete(u.recentJoinIds.keys().next().value)}
+ return true;
+}
+function classifyHistory(h){
+ if(!h.found)return {category:'unrecorded',frequentAlso:false};
+ const frequent=(h.recent_sessions||0)>=config.frequent_min_sessions;
+ if(h.days_since!==null&&h.days_since>=config.long_absence_days)
+   return {category:'long_absence',frequentAlso:frequent};
+ if(frequent)return {category:'frequent',frequentAlso:false};
+ return {category:'returning',frequentAlso:false};
+}
+function categoryAllowed(c){
+ const map={unrecorded:'category_unrecorded',long_absence:'category_long_absence',frequent:'category_frequent',returning:'category_returning'};
+ return !!config[map[c]];
+}
+function showCompleted(u,trigger,h,category,frequentAlso,historicalLevel){
+ const now=Date.now(),lvl=u.level??(historicalLevel?h.recent_user_level:null),fan=u.fan??(historicalLevel?h.recent_fan_level:null);
+ u.displayed=true;u.lastAlertAt=now;
+ const v={uid:u.uid,nickname:u.nickname,level:lvl??null,fan:fan??null,
+  historyLevel:historicalLevel,history:h,category,frequentAlso,kind:trigger.kind,
+  time:trigger.time,joinCount:trigger.joinCount||1,at:now};
+ queueAlert(v);
+}
+async function dispatchAfterHistory(u){
+ if(u.lookupStarted||!u.triggers.length)return;
+ const liveEligible=qualify(u);
+ const canHistorical=config.use_historical_level&&(u.level===null||(config.enable_fan_level&&u.fan===null));
+ if(!liveEligible&&!canHistorical)return; // later activity may reveal a usable level
+ u.lookupStarted=true;const gen=displayGeneration,key=historyKey(u.uid,u.target,u.room,u.collectorSession);
+ const h=await enqueueHistory(u.uid,u.target,u.room,u.collectorSession);
+ u.lookupStarted=false;
+ if(gen!==displayGeneration||seen.get(u.uid)!==u)return;
+ if(key!==historyKey(u.uid,u.target,u.room,u.collectorSession))return dispatchAfterHistory(u);
+ const mcaPrior=(config.show_mca_activity||config.show_mca_object)&&earlierGift(h,u.triggers[0]?.time);
+ if((h?.error||h?.not_initialized)&&!mcaPrior){
+   const lastTrigger=u.triggers[u.triggers.length-1];
+   u.triggers.length=0;
+   if(config.history_failure_mode==='show_unavailable'&&liveEligible&&lastTrigger)
+      showCompleted(u,lastTrigger,h||{error:'history unavailable'},'unavailable',false,false);
+   return; // no half-finished member card by default
+ }
+ let useHistorical=false;
+ if(!liveEligible&&canHistorical){
+   const eff={level:u.level??h.recent_user_level,fan:u.fan??h.recent_fan_level};
+   if(!qualify(eff)){u.triggers.length=0;return}
+   useHistorical=true;
+ }
+ const type=mcaPrior&&!h.found?{category:'returning',frequentAlso:false}:classifyHistory(h);
+ if(!categoryAllowed(type.category)){u.triggers.length=0;return}
+ const events=u.triggers.splice(0);
+ // Preserve EACH confirmed entrance even when several arrive before history completes.
+ for(const trigger of events)showCompleted(u,trigger,h,type.category,type.frequentAlso,useHistorical);
+}
+function observe(e){
+ if(!e.uid)return;
+ let u=seen.get(e.uid);
+ if(!u){u={uid:e.uid,nickname:e.nickname||'',level:null,fan:null,target:e.target||'',room:e.room_id||'',collectorSession:e.collector_session_id||'',
+  displayed:false,triggers:[],lookupStarted:false,lastAlertAt:0,at:Date.now(),joinCount:0};seen.set(e.uid,u)}
+ if(e.handle)u.handle=e.handle;
+ if(e.nickname)u.nickname=e.nickname;
+ if(e.user_level!==null&&e.user_level!==undefined)u.level=e.user_level;
+ if(e.fan_level!==null&&e.fan_level!==undefined)u.fan=e.fan_level;
+ if(e.target)u.target=e.target;
+ if(e.room_id)u.room=e.room_id;
+ if(e.collector_session_id)u.collectorSession=e.collector_session_id;
+ u.at=Date.now();
+ const isJoin=canonicalKind(e.kind)==='join',realJoin=isJoin&&uniqueJoin(u,e);
+ const trigger=isTriggerKind(e.kind)&&(!isJoin||realJoin);
+ const current=[...visible.values()].filter(v=>v.uid===u.uid&&!v.isTest);
+ for(const v of current){v.nickname=u.nickname;if(u.level!==null)v.level=u.level;if(u.fan!==null)v.fan=u.fan;
+   if(config.refresh_on_activity)v.until=Date.now()+animationDuration()+alertDuration(v.level)*1000;}
+ for(const v of alertQueue)if(v.uid===u.uid&&!v.isTest){v.nickname=u.nickname;if(u.level!==null)v.level=u.level;if(u.fan!==null)v.fan=u.fan;}
+ if(trigger){
+   if(isJoin&&!config.repeat_joins&&u.displayed){if(current.length)render();return}
+   if(!isJoin&&u.displayed&&(!config.repeat_on_trigger||Date.now()-u.lastAlertAt<config.repeat_cooldown_seconds*1000)){if(current.length)render();return}
+   u.triggers.push({kind:canonicalKind(e.kind),time:e.time,joinCount:u.joinCount});
+   if(u.triggers.length>200)u.triggers.shift();
+ }
+ if(current.length)render();
+ if(u.triggers.length)void dispatchAfterHistory(u);
+}
+function consume(d){
+ if(session&&session!==d.session){displayGeneration++;seen.clear();visible.clear();alertQueue=[];historyCache.clear();pending.clear();historyQueue.length=0;nextDisplayAt=0;}
+ session=d.session||'';epoch=d.epoch;cursor=d.cursor;
+ for(const e of d.events||[])observe(e);
+ if(seen.size>2500){const victims=[...seen.values()].filter(x=>!x.lookupStarted&&![...visible.values()].some(v=>v.uid===x.uid)&&!alertQueue.some(v=>v.uid===x.uid)).sort((a,b)=>a.at-b.at).slice(0,seen.size-1500);for(const u of victims)seen.delete(u.uid)}
+ render();
+}
+async function tick(){if(loopRunning)return;loopRunning=true;try{if(!config||Date.now()-lastConfigAt>3500){config=await json('/api/member/settings');lastConfigAt=Date.now()}let d=await json('/api/member/feed'+(cursor===null?'':'?cursor='+encodeURIComponent(cursor)+'&epoch='+encodeURIComponent(epoch||0)));if(!config)return;lastCollectorState=d.status;updateHeader(d.status);consume(d);if(historyCache.size>350){const oldest=[...historyCache.entries()].sort((a,b)=>{const x=seen.get(JSON.parse(a[0])[0]),y=seen.get(JSON.parse(b[0])[0]);const ax=a[1].at+((x?.level??0)>=config.min_user_level?900000:0),by=b[1].at+((y?.level??0)>=config.min_user_level?900000:0);return ax-by}).slice(0,historyCache.size-250);for(const [key] of oldest)historyCache.delete(key)}}catch(e){if(config){$('status').textContent=String(e.message||e);render()}}finally{loopRunning=false}}
+let sizeSaveTimer=null,sizeReady=false,lastCollectorState='idle';
+function reportWindowSize(){
+  if(IS_NATIVE_ENGINE)return;
+  const width=Math.round(window.outerWidth),height=Math.round(window.outerHeight);
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<320||height<220)return;
+  try{if(window.opener&&!window.opener.closed)window.opener.postMessage({kind:'tlc-member-window-size',width,height},location.origin)}catch(_){}
+  if(!config?.remember_window_size)return;
+  clearTimeout(sizeSaveTimer);
+  sizeSaveTimer=setTimeout(async()=>{
+    if(!config?.remember_window_size)return;
+    if(config.window_width===width&&config.window_height===height)return;
+    try{if(!popupControlToken)return;await json('/api/member/settings',{method:'POST',headers:{'Content-Type':'application/json','X-TLC-Control-Token':popupControlToken},body:JSON.stringify({window_width:width,window_height:height})});
+      config.window_width=width;config.window_height=height;
+    }catch(_){} // display continues even if settings cannot be persisted
+  },950);
+}
+window.addEventListener('resize',()=>{if(sizeReady)reportWindowSize()});
+async function run(){await tick();sizeReady=true;setInterval(tick,850);setInterval(()=>{if(preview&&preview.until<=Date.now())updateHeader(lastCollectorState);render()},160)}run();
+</script><script defer src="/avatar_ui.js"></script></body></html>

@@ -1,0 +1,16 @@
+TikTok LIVE Collector v3.20.2 validation
+
+Baseline: v3.20.1 complete ZIP from user Library.
+Changes: frame-only / proportional Win32 border drag; card extra height 0-240px; name lines 1-4; body lines 1-7. Settings persist via existing member API; no collector pipeline edits beyond version label.
+Automated: python -m unittest discover -p test_*.py -q => 136 total, 134 passed, 2 skipped. Python syntax compilation passed.
+WARNING: Linux drawing engine tests are not a substitute for a physical Windows display. Win32 WM_SIZING, DPI, dual monitors, actual install and live TikTok events NOT physically verified.
+WARNING: GUI self-test cannot execute on Linux because existing Windows-only collector.py imports msvcrt. No claim of full RUN_ME.cmd validation.
+Microsoft Win32 reference: https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-sizing
+
+Manual Windows acceptance checklist:
+1. Run RUN_ME.cmd; open member screen and enable positioning guide.
+2. Frame-only: drag corners, check glyph size unchanged and old cards reflow.
+3. Proportional: drag side/corners, check window keeps ratio and fonts follow continuously; release, reload saved values, reopen.
+4. Increase extra card height, body lines, name lines; watch existing simulated cards redraw without reload.
+5. Shrink viewport below card size: cards queue and resume later, no clipped text or events written.
+6. Test multilingual emoji/ZWJ names and 125%/150% DPI second monitor.

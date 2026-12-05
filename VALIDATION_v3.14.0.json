@@ -1,0 +1,16 @@
+{
+  "collector_version": "3.14.0",
+  "validated_at": "2026-10-04",
+  "offline": true,
+  "ok": true,
+  "tests": {
+    "pytest": {
+      "passed": 12
+    },
+    "self_check_v3": true,
+    "py_compile": true,
+    "gui_js_node_check": true
+  },
+  "runtime_python": "3.12.10",
+  "treasure_policy": "temporal exact-1000 candidates are diagnostics only; no amount promotion without mapped positive protocol evidence"
+}

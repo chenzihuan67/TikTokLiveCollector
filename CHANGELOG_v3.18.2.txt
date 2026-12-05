@@ -1,0 +1,21 @@
+TikTok LIVE Collector v3.18.2 — Cross-session User Activity Integration (2026-11-16)
+
+Single complete Collector package, extends v3.18.1. No separate database app/service.
+
+BUGS FIXED:
+- "View all activity" previously searched only current session and never opened cross-history DB.
+- v3.18.1 history alert triggered only on join, skipped the initial live page baseline.
+- First comment/gift/like/follow/share/treasure can now initiate background indexed history lookups when stable TikTok user ID is available.
+- GUI retains "current session only" and adds cross-history user activity browser with type filters, session selection, raw event disclosure and keyset pagination.
+- Live event display is unchanged; historical query is async (max 2 concurrent, bounded queue, skips when DB not initialized).
+- History is read from imported CLEAN sources; source detail is retained, unknown treasure values remain unknown.
+- Unknown/low level initially and later higher-level user observation can re-evaluate alert without full rescan.
+- No nickname-only matches across history; must have stable platform ID.
+- No new service or startup. History DB location and archive scan folders remain user selectable.
+
+LIMITATIONS:
+- Initial archive scan is required before past history is available; 12GB real-world performance unverified.
+- Only most recent 8 sessions are prefetched per user; historical detail is fetched in bounded pages on click.
+- Session selector lists up to latest 200 imported sessions; "all sessions" event filter can still traverse all via pagination.
+- Cross-source logical deduplication is not finished. CLEAN observations are not automatically assumed to be unique platform events.
+- Windows blank-machine installation and live streaming performance need real-device verification.

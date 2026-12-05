@@ -1,0 +1,26 @@
+{
+  "_schema": 1,
+  "_note": "Known fallback aliases. v2.18.3 confidence ranking lets ja-JP region/LIVE Studio/manual names override these, while detail-only network names cannot silently replace them.",
+  "by_gift_id": {
+    "5655": "バラ",
+    "5745": "猫の足",
+    "7897": "野球",
+    "7934": "ハートミー",
+    "14113": "ラブレター",
+    "15564": "モチモチびっくりした魚",
+    "15752": "スターメガネ",
+    "19168": "恋のメガネ"
+  },
+  "by_english_name": {
+    "Surprised Fish": "モチモチびっくりした魚",
+    "Star Goggles": "スターメガネ",
+    "Cat Paws": "猫の足",
+    "Baseball": "野球",
+    "Rose": "バラ",
+    "Heart Hunter's Arrow": "ハートハンターの矢",
+    "Love Glasses": "恋のメガネ",
+    "Heart Me": "ハートミー",
+    "Love Letter": "ラブレター",
+    "Suprised Fish": "モチモチびっくりした魚"
+  }
+}
