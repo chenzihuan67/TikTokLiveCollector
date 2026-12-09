@@ -394,18 +394,18 @@
     },
     {
       "path": "README.ja.md",
-      "sha256": "3f4b3168c79db2e8696958174653dc46b837315c589572e44600310366b829f3",
-      "bytes": 3402
+      "sha256": "5296179def1cb4091524e71f484804a4ead09ae2321e12e60ab0fba49905cf3b",
+      "bytes": 11947
     },
     {
       "path": "README.md",
-      "sha256": "e93c64e9ec4a272edad9879ca8d7f32c647ffb701d4d421e4ac7a1cbb6386c25",
-      "bytes": 3793
+      "sha256": "0f7779a94245ff89b802777b83219601cf5ba022f8638b8f9692606ab88766e3",
+      "bytes": 11662
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "4ec50af2bce5908d6c088c7985d076c83535d2c769d7d8e979cc0a72576b4898",
-      "bytes": 2815
+      "sha256": "aa77b2d6b98c3e5da29bbd54b97073b25c36bc96493a4767be0e857b1027684a",
+      "bytes": 9500
     },
     {
       "path": "README_FIRST.txt",
