@@ -14,8 +14,65 @@ Every live-streaming team has different workflows and requirements. If you have 
 - MCA Excel report import and evidence-based reconciliation
 - Local configurable storage and optional source integrations
 
-## Getting started
-Extract the archive and run `RUN_ME.cmd` on Windows. Initial setup downloads dependencies into the package-local runtime. Enter your own LIVE account in the dashboard. For MCA import, choose your own report directory. See `README_FIRST.txt` for detailed instructions.
+## Installation and first run (Windows)
+
+1. Open the [repository](https://github.com/chenzihuan67/TikTokLiveCollector), choose **Code → Download ZIP**, and extract the entire ZIP into a new writable folder. Do not run files from inside the ZIP or copy only the Python files.
+2. Double-click `RUN_ME.cmd`. On first launch the bootstrap checks the release files and prepares portable Python 3.12.10 and dependencies in `_runtime/`. Internet access is required for initial downloads; no separate system Python, Node.js or SQLite installation is needed for the core application.
+3. Wait for the local browser dashboard to open. It uses a loopback address and a dynamically assigned port. Choose Chinese, English or Japanese in the top bar.
+4. Under **Instance management → Data paths**, confirm the archive destination. Use **History database** to choose the history database file and archive scan folders independently. A new installation can use the portable defaults.
+5. Enter the target broadcaster's `@username` or TikTok LIVE URL in the top bar and click **Start collection**. For a first test, use an authorized live room and check the status and incoming events before relying on the statistics.
+
+## Typical live workflow
+
+| Task | What to do |
+| --- | --- |
+| Before a stream | Check available disk space, target account, storage paths and connection status. Anonymous collection is available by default; configure an authorized monitoring account under Instance management only if you need the authenticated route. |
+| During a stream | Use Overview and the individual event pages for comments, gifts, joins, likes, shares, follows, treasure boxes and other observed events. Open status details to see each route's health; use Integrity to inspect collection evidence. |
+| End a stream | Click Stop and save. Choose a complete stop if you are finished, or save this session and wait for the next LIVE to monitor the next distinct room. Allow finalization to finish before moving files or exiting. |
+| Review a stream | Open History to browse archived sessions; use Audience overview for cross-session analysis after historical data has been imported. |
+
+The target broadcaster and the optional monitoring/login account are separate settings. Optional routes can be enabled under **Instance management → Optional sources**; save changes for the next session. Node-based routes require running `PREPARE_NODE_SOURCES.ps1` separately. They are not required for normal collection. Availability depends on platform/network conditions, and a disconnected optional route does not necessarily mean the core collector has failed.
+
+## Historical analysis and viewer lookup
+
+- Open **History database**, select the SQLite file and one or more archive roots, then start a scan. Existing archives are read without being rewritten. The first scan can take time; subsequent scans skip unchanged files. Large imports are best tested outside a live production session.
+- Use **Audience overview** to browse cross-session rankings and open an individual viewer's history (User 360). Inspect events and source evidence rather than assuming all visits were captured. Filter and paginate when reviewing large histories.
+- Records are linked by stable TikTok UID where supported; nicknames and handles can change. “First observed” means first in the imported dataset, not necessarily first-ever attendance. An unknown price or unobserved event is not zero.
+- Use **Gift catalog → Update now** to refresh gift information. If the request fails, check the network and existing cache; coverage and localized names are not guaranteed.
+
+## Member notification overlay
+
+1. Open **Member display** in the sidebar. Set the minimum level, visit categories (unrecorded, returning, frequent, long absence), lookback window, repeat-entry rules and enabled event triggers. The default trigger is a genuine join; other events are opt-in.
+2. Import the relevant historical archives first. The overlay queries history before presenting a card; by default, a failed history lookup suppresses the notification instead of inventing a visit classification.
+3. Configure language, text, colors, background opacity, window dimensions and content scale. Click **Open transparent member display** and move the native window to the desired monitor. Enable the positioning frame when resizing transparent edges.
+4. Run the built-in single-viewer and six-viewer simulation before a stream; adjust duration, scrolling and layout. Simulated events do not enter live statistics or the historical database. Test actual Windows multi-monitor/DPI and OBS capture locally before production use.
+
+## Optional MCA Excel report reconciliation
+
+Open **MCA history ledger**, enter your own report root folder and select Scan and update. Review the report coverage, account rankings, original report rows and unresolved issues. MCA report scanning may pause while LIVE collection is active.
+
+Collector observations and MCA reports are different evidence sources. In v3.24.0, unconfirmed @account amounts remain separate from UID-attributed amounts. Only supported same-room/session observations or valid manually documented links are used for attribution. Do not link accounts solely because nicknames match, and do not simply add overlapping totals. The ledger reports evidence-supported contribution floors rather than guaranteed lifetime totals.
+
+## Updating, backup and disk usage
+
+- Stop collection and close the old instance before upgrading. Extract a complete new copy into a different folder; keep the old copy until the new version works.
+- Back up the old `config/`, original archives and history/MCA databases while they are not being written. If migrating settings, copy the old config into the new folder and verify the configured data path, history database path and archive roots in the dashboard before importing. Do not delete old data simply because a new version starts.
+- The default history file is `data/history/collector_history.sqlite3`; an explicitly configured location takes precedence. The MCA database is adjacent to the history database. Runtime and viewer data are local and should not be uploaded to the repository.
+- After a session is finalized, the default storage policy trims general full raw captures while retaining session SQLite, canonical/CLEAN events, targeted treasure/protocol evidence and CSV/Excel output. For authorized diagnostic sessions that require full raw preservation, set `TLC_KEEP_FULL_RAW=1` before launch and plan for extra disk usage.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Startup reports missing file or SHA256 mismatch | Re-download and fully extract the matching source version; do not bypass the integrity check or mix versions. |
+| First-time setup fails | Check network access, available storage and folder permissions. Read `install_error.log` and `build_error.log` in the application folder. |
+| Offline self-check fails | Inspect `self_check_last.log`; keep the complete release tree and report the error with the version. |
+| No live events | Check that the target is correct and currently live, inspect status details and route failures, and verify your network. Not all rooms or event types are guaranteed to be observable. |
+| History or ranking is empty | Check the database path, archive roots, import completion, target account and date filters; allow the ranking snapshot to finish. |
+| Overlay is empty or misplaced | Use simulation, verify the level/trigger/history settings, enable the positioning frame and inspect `logs/member_native_startup_error.log` if the native window fails to start. |
+| MCA totals differ | Check coverage, duplicate or overlapping reports, source evidence and confirmed UID links in the ledger. |
+
+For bug reports, open a [GitHub issue](https://github.com/chenzihuan67/TikTokLiveCollector/issues) with the version, Windows version, reproducible steps and sanitized error messages. Never attach credentials, cookies, real viewer records or private reports. For historical release notes, see [README_FIRST.txt](README_FIRST.txt) and [v3.24.0 changelog](CHANGELOG_v3.24.0.txt).
 
 ## How the local databases work
 
