@@ -1,8 +1,8 @@
 {
-  "collector_version": "3.24.0",
+  "collector_version": "3.25.2",
   "schema_version": "4.0",
-  "release_date": "2026-11-24",
-  "release_type": "mca-evidence-ledger",
+  "release_date": "2026-12-10",
+  "release_type": "report-center-quality-rc",
   "source_tree_policy": "portable-one-folder",
   "runtime_patch_previous_version": false,
   "build_mode": "portable-python-plus-optional-node-all-channels",
@@ -146,5 +146,24 @@
     "node_connector_auth",
     "tikfinity",
     "browser_dom"
-  ]
+  ],
+  "report_center": {
+    "template": "V3.5.2",
+    "languages": [
+      "zh",
+      "ja",
+      "en"
+    ],
+    "modes": [
+      "single",
+      "time",
+      "cross",
+      "multi"
+    ],
+    "runtime_ai": false,
+    "schema_migration": false,
+    "timezone_default": "Saved report display preference; Asia/Tokyo backward-compatible fallback; legacy views unchanged",
+    "timezone_override": "IANA per report",
+    "source_health": true
+  }
 }

@@ -90,7 +90,7 @@ try {
     foreach ($required in @(
         "worker_status.py","atomic_io.py","moderation_engine.py","collector.py","collector_shadow.py","collector_direct.py","collector_tikfinity.py","piratetok_adapter.py","connection_transport.py","auth_session.py","gui.py",
         "v3_store.py","v3_merge.py","v3_pipeline.py","evidence_compactor.py","replay_v3.py","treasure_forensics.py","treasure_replay.py","test_treasure_forensics.py","test_lifecycle_v317.py","self_check_v3.py","diagnostic_bundle_v3.py",
-        "history_data.py","history_routes.py","history_ui.py","history_database.py","audience_analytics.py","audience_ui.py","member_projection.py","member_window.html","member_native_overlay.py","member_native_runtime.py","member_alert_history.py","member_unicode.py","avatar_profiles.py","avatar_ui.js","ui_preferences.py","gift_catalog.py","gift_names_ja.json","requirements.txt","source_policy.py","SOURCE_POLICY.default.json",
+        "report_data.py","report_i18n.py","report_excel.py","report_routes.py","report_ui.py","history_data.py","history_routes.py","history_ui.py","history_database.py","audience_analytics.py","audience_ui.py","member_projection.py","member_window.html","member_native_overlay.py","member_native_runtime.py","member_alert_history.py","member_unicode.py","avatar_profiles.py","avatar_ui.js","ui_preferences.py","gift_catalog.py","gift_names_ja.json","requirements.txt","source_policy.py","SOURCE_POLICY.default.json",
         "PREPARE_NODE_SOURCES.ps1","node_sources\package.json","node_sources\collector_node_source.mjs","node_sources\collector_browser_dom.mjs"
     )) {
         if (-not (Test-Path (Join-Path $Base $required))) { throw ("Missing program file: " + $required) }
@@ -168,7 +168,7 @@ try {
     if ((Get-FileHash $TransportWheel -Algorithm SHA256).Hash.ToLowerInvariant() -ne "d76b73f06f6fcd1a2e5a2e57b25df6c298098355c7fe082a2d7283e0b6a733e4") { throw "TikTokLive wheel SHA256 mismatch" }
     Run-Step "Install TikTokLive 6.6.6" $Python @("-m","pip","install","--no-warn-script-location","--no-deps",$TransportWheel) "03_tiktoklive"
     Run-Step "Install TikTokLive protocol dependencies" $Python @("-m","pip","install","--no-warn-script-location","--prefer-binary","httpx==0.28.1","pyee==13.0.1","ffmpy>=0.3.0","websockets_proxy==0.1.3","websockets==15.0.1","betterproto2==0.9.1","async-timeout>=4.0.3","mashumaro>=3.5","protobuf>=3.19.5","TikTokLiveProto==0.2.0","EulerApiSdk==0.1.0","six>=1.9") "04_protocol_deps"
-    Run-Step "Install application dependencies" $Python @("-m","pip","install","--no-warn-script-location","--prefer-binary","openpyxl==3.1.5","psutil==7.0.0") "05_app_deps"
+    Run-Step "Install application dependencies" $Python @("-m","pip","install","--no-warn-script-location","--prefer-binary","openpyxl==3.1.5","psutil==7.0.0","tzdata==2026.2") "05_app_deps"
     Run-Step "Install lightweight native overlay renderer" $Python @("-m","pip","install","--no-warn-script-location","--prefer-binary","Pillow==11.3.0") "05a_overlay"
 
     $ModerationDepsReady = Run-OptionalStep "Install classic multilingual comment moderation" $Python @("-m","pip","install","--no-warn-script-location","--prefer-binary","glin-profanity==3.4.0","wiqaya==0.2.4","deep-translator==1.11.4") "05b_moderation"

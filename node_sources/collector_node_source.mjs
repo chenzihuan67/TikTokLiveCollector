@@ -3,7 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 import crypto from 'node:crypto';
 
-const VERSION = '3.24.0';
+const VERSION = '3.24.1';
 
 function arg(name, def='') {
   const i = process.argv.indexOf('--'+name);

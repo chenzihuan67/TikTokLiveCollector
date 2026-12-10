@@ -13,6 +13,7 @@ Every live-streaming team has different workflows and requirements. If you have 
 - Cross-session audience analytics and member notification overlays
 - MCA Excel report import and evidence-based reconciliation
 - Local configurable storage and optional source integrations
+- Deterministic multilingual Excel gift reports across sessions and time ranges
 
 ## Installation and first run (Windows)
 
@@ -72,7 +73,7 @@ Collector observations and MCA reports are different evidence sources. In v3.24.
 | Overlay is empty or misplaced | Use simulation, verify the level/trigger/history settings, enable the positioning frame and inspect `logs/member_native_startup_error.log` if the native window fails to start. |
 | MCA totals differ | Check coverage, duplicate or overlapping reports, source evidence and confirmed UID links in the ledger. |
 
-For bug reports, open a [GitHub issue](https://github.com/chenzihuan67/TikTokLiveCollector/issues) with the version, Windows version, reproducible steps and sanitized error messages. Never attach credentials, cookies, real viewer records or private reports. For historical release notes, see [README_FIRST.txt](README_FIRST.txt) and [v3.24.0 changelog](CHANGELOG_v3.24.0.txt).
+For bug reports, open a [GitHub issue](https://github.com/chenzihuan67/TikTokLiveCollector/issues) with the version, Windows version, reproducible steps and sanitized error messages. Never attach credentials, cookies, real viewer records or private reports. For historical release notes, see [README_FIRST.txt](README_FIRST.txt) and the [v3.25.2 changelog](CHANGELOG_v3.25.2.txt).
 
 ## How the local databases work
 
@@ -88,6 +89,14 @@ The archive browser also builds a temporary SQLite index for filtering and pagin
 ## Privacy and licensing
 Do not commit runtime data, account credentials or viewer records. Use only data and access methods you are authorized to use. This project is not affiliated with TikTok. The bundled modified TikTokLive wheel retains its original AGPL-3.0 license and additional permissions. Its editable Python source and rebuild script are included in `vendor/`; see `vendor/SOURCE_NOTICE.md`. Original Collector code is licensed under AGPL-3.0-only. Third-party components retain their respective licenses. See `THIRD_PARTY_NOTICES.txt`.
 
-**Release status:** Public source release v3.24.0. Windows live acceptance and complete dependency compliance review are not yet verified. This is a source distribution with a Windows bootstrap, not a prebuilt offline executable.
+**Release status:** Public source release candidate v3.25.2 RC. Windows live acceptance and complete dependency compliance review are not yet verified. This is a source distribution with a Windows bootstrap, not a prebuilt offline executable.
 
 [日本語](README.ja.md) · [中文](README.zh-CN.md)
+
+## Report Center (v3.25.2 RC)
+
+Open **Report Center** from the main navigation. Select the broadcaster and one session, a clipped session, a cross-session time range, or arbitrary sessions with optional time clipping. Preview to freeze the data, then generate a combined Excel workbook in Chinese, Japanese, English, or all three; individual session workbooks are optional. The V3.5.2 report provides an overview, sender lookup, rankings, two-way gift details, paginated quantity and coin matrices, source evidence, room/session comparisons, time trends and quality checks. Existing exports remain available.
+
+The default report time zone can be saved and overridden; local calendar-day aggregation and human-readable times follow the selected zone. Original timestamps are preserved for audit. Legacy screens retain their original time convention. Repeat senders across platform rooms, local dates and collection sessions are distinct metrics. Known treasure-protocol limitations are classified separately from gift-data risks. Observed coins are not guaranteed platform coverage or actual payout. Large jobs have explicit resource limits; narrow the scope or use the original CSV export. Prefer generating large reports after a stream.
+
+See [Report Center guide](docs/REPORT_CENTER_v3.25.2.md), [release notes](docs/RELEASE_v3.25.2.md) and [v3.25.2 changelog](CHANGELOG_v3.25.2.txt). Windows installation, real Excel/browser interaction and sustained live-load acceptance remain outstanding.

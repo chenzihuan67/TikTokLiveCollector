@@ -1,0 +1,6 @@
+TikTok LIVE Collector v3.25.0 (2026-12-10) — Report Center
+Base: complete v3.24.1, not public v3.24.0. Additive modules and GUI entry only; collector.py version change only. No database schema changes or new capture sources.
+- Independent three-language Report Center, four scope modes, exact JST range, search/date/sort/multi-selection, read-only frozen preview, progress, cancellation, and download.
+- Deterministic native Excel V3.5-compatible 10 sheets; multi-session breakdown, actual internal hyperlinks, hidden query data, editable lookup choice with presentation protection. Existing export paths unchanged.
+- Prefer completed canonical, current committed projection, eligible legacy CLEAN; read-only imported history fallback. Deduplicate verified room/message or canonical ID, preserve unknown IDs and quality warnings. Actual historical prices and raw timestamps.
+- Bounded on-demand jobs, temporary files, no AI/new network service/DB migration. Large jobs are explicitly rejected rather than silently truncated. See docs/REPORT_CENTER_v3.25.0.md and AUDIT_v3.25.0.md for qualification.

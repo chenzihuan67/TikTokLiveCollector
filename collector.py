@@ -95,7 +95,7 @@ try:
 except Exception:
     Workbook = None
 
-VERSION = "3.24.0"
+VERSION = "3.25.2"
 
 def shadow_quiet_mode():
     """Evidence-only shadow workers must never let terminal encoding/UI affect capture."""
@@ -977,6 +977,9 @@ GIFT_JA_SEND_PATTERNS = (
 
 def _clean_japanese_gift_candidate(text, user_nickname=None):
     if not isinstance(text, str):
+        return None
+    # Never extract a gift label from unresolved display templates.
+    if re.search(r"[{}]|\ufffd", text):
         return None
     x = text.strip().strip('「」『』【】[]()（）')
     if not x or not _contains_japanese(x) or x.startswith(('http://','https://')):
@@ -2392,7 +2395,7 @@ class Collector:
     @staticmethod
     def _valid_gift_ja(value, source=None):
         s = str(value or "").strip()
-        if not _contains_japanese(s) or not (1 <= len(s) <= 80):
+        if not _contains_japanese(s) or not (1 <= len(s) <= 80) or re.search(r"[{}]|\ufffd|ポイント[)）]",s):
             return False
         if s in GIFT_JA_REJECT_EXACT or any(token in s for token in GIFT_JA_REJECT_PARTS):
             return False
@@ -2458,7 +2461,7 @@ class Collector:
                 lv = learned_row.get('name_ja')
                 lp = learned_row.get('source_path')
                 if self._valid_gift_ja(lv, source=lp):
-                    candidates.append((800, str(lv).strip(), 'learned_event_ja'))
+                    candidates.append((200, str(lv).strip(), 'learned_event_ja'))
         if gid:
             row=(self.gift_ja_cache_details or {}).get(gid) or {}
             v=row.get('name_ja')

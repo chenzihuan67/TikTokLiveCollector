@@ -24,3 +24,6 @@ deep-translator==1.11.4
 
 # Native transparent member overlay rendering, installed only in portable runtime
 Pillow==11.3.0
+
+# Windows IANA time zone data for report center
+tzdata==2026.2

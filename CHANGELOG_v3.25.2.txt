@@ -1,0 +1,7 @@
+v3.25.2 RC / Report V3.5.2
+- Separate repeat senders by platform room, local date and collection session; add room comparison and matrix index.
+- Preserve source-wide integrity including degraded status; classify connection, gift, pipeline, other and known treasure legacy limitations. Treasure issues alone do not establish missing gifts. Preserve raw diagnostics.
+- Persist default report time zone with per-report override; legacy screens keep their existing time convention. Distinguish DST offsets in workbook and preview.
+- Add disk-backed boundary identity resolution, output matrix/render limits, localized source warnings and coverage markers on time trends.
+- Prefer trusted gift catalog sources and mark reference names; retain original fields and IDs.
+- No historical database migration, no new AI dependency, no treasure protocol redesign.

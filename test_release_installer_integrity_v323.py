@@ -17,7 +17,7 @@ class ReleaseGate323Tests(unittest.TestCase):
 
     def test_current_extraction_matches_manifest(self):
         r=verify(ROOT)
-        self.assertEqual(r['version'],'3.24.0')
+        self.assertEqual(r['version'],'3.25.2')
         self.assertGreater(r['files_checked'],180)
 
     def test_install_runs_runtime_smoke_without_developer_regressions(self):
@@ -49,14 +49,14 @@ class ReleaseGate323Tests(unittest.TestCase):
             (folder/'config'/'avatar_profiles.sqlite3').write_bytes(b'local sqlite profile state')
             (cache/'ff.png').write_bytes(b'local png data')
             (folder/'config'/'member_settings.json').write_text('{"display_scale":120}')
-            self.assertEqual(verify(folder)['version'],'3.24.0')
+            self.assertEqual(verify(folder)['version'],'3.25.2')
         finally:ctx.cleanup()
 
     def test_wrong_manifest_version_is_rejected(self):
         ctx,folder=self._copy()
         try:
             m=folder/'SOURCE_MANIFEST.json'
-            m.write_text(m.read_text().replace('"3.24.0"','"3.20.1"',1))
+            m.write_text(m.read_text().replace('"3.25.2"','"3.20.1"',1))
             with self.assertRaisesRegex(AssertionError,'Version disagreement'):verify(folder)
         finally:ctx.cleanup()
 

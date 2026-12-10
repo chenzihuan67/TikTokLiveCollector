@@ -6,6 +6,25 @@ TOKEN=secrets.token_hex(24)
 LOCK=threading.Lock()
 PATH=BASE/'config'/'display.json'
 
+def read_timezone():
+    from zoneinfo import ZoneInfo
+    try:
+        zone=json.loads(PATH.read_text(encoding='utf-8')).get('timezone','Asia/Tokyo')
+        return ZoneInfo(zone).key
+    except Exception:return 'Asia/Tokyo'
+
+def write_preferences(**changes):
+    with LOCK:
+        try: data=json.loads(PATH.read_text(encoding='utf-8'))
+        except (OSError,ValueError):data={}
+        if not isinstance(data,dict):data={}
+        data.update(changes);PATH.parent.mkdir(parents=True,exist_ok=True)
+        tmp=PATH.with_suffix('.tmp');tmp.write_text(json.dumps(data),encoding='utf-8');os.replace(tmp,PATH)
+
+def set_timezone(zone):
+    from zoneinfo import ZoneInfo
+    zone=ZoneInfo(zone).key;write_preferences(timezone=zone);return zone
+
 def read():
     try:
         value=int(json.loads(PATH.read_text(encoding='utf-8'))['scale'])
@@ -14,7 +33,7 @@ def read():
 
 def get(handler,path):
     if path!='/api/display':return False
-    handler.send_json({'scale':read()});return True
+    handler.send_json({'scale':read(),'timezone':read_timezone()});return True
 
 def post(handler,path):
     if path!='/api/display':return False
@@ -22,11 +41,7 @@ def post(handler,path):
         handler.send_json({'error':'请刷新页面后重试'},403);return True
     try:
         scale=max(70,min(175,int(handler.body_json().get('scale',100))))
-        with LOCK:
-            PATH.parent.mkdir(parents=True,exist_ok=True)
-            tmp=PATH.with_suffix('.tmp')
-            tmp.write_text(json.dumps({'scale':scale}),encoding='utf-8')
-            os.replace(tmp,PATH)
+        write_preferences(scale=scale)
         handler.send_json({'scale':scale})
     except Exception as e:handler.send_json({'error':str(e)},400)
     return True

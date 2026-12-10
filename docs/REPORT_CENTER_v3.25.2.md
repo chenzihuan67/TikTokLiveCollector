@@ -1,0 +1,8 @@
+# Report Center V3.5.2 / v3.25.2 RC
+Select one session, a clipped session, a cross-session time range, or multiple sessions (optionally clipped). Preview freezes available data. Generate one or all three languages; optional separate reports reuse frozen inputs and independently deduplicate each session. Existing exports remain available.
+
+Save a default report time zone or override it for a single report. The default is Asia/Tokyo unless saved otherwise. Other legacy Collector pages retain their original time convention. Ambiguous or nonexistent local times are rejected rather than guessed. Raw timestamps remain available for audit.
+
+Room repeat senders, date repeat senders and collection-session repeat senders are separate measures. Room-based denominator is identified users with known room IDs. Overall source integrity is preserved, and logged incidents are classified; known treasure limitations are not themselves a reason to downgrade gift data. Treasure feature development is outside this release. Connection or pipeline incidents may still affect gift coverage. Incident histories may be incomplete or outside the selected interval. No records does not mean zero activity.
+
+Matrix pages show global totals and page subtotals and are indexed. Reports are deterministic and have explicit event, matrix and rendering resource limits. Narrow the range or use existing CSV export if limits are exceeded. Run large reports outside live capture until production load testing is complete. Historical data remains read-only. Windows/Excel/browser end-to-end validation remains outstanding.
