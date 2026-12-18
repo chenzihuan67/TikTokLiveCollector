@@ -1,5 +1,7 @@
 # TikTok LIVE Collector
 
+> **Development update — 2026-12-18:** v3.25.7 RC3 is the current offline-tested field-test candidate, not yet published on GitHub. This branch and its Download ZIP still contain v3.25.2 RC. See the [RC3 development status](docs/DEVELOPMENT_STATUS_v3.25.7_RC3.md) for changes and outstanding acceptance gates. Do not treat this repository ZIP as RC3.
+
 Windows portable live-event collection and historical analytics tool.
 
 ## Project background and customization

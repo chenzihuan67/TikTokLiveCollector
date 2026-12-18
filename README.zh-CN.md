@@ -1,5 +1,7 @@
 # TikTok LIVE Collector
 
+> **开发进度（2026-12-18）：** v3.25.7 RC3 已完成离线回归，等待现场验收，尚未在 GitHub 发布。本分支及 Download ZIP 仍为 v3.25.2 RC。详见 [RC3 开发状态](docs/DEVELOPMENT_STATUS_v3.25.7_RC3.md)。请勿将本仓库 ZIP 当作 RC3。
+
 Windows 便携式直播事件采集与历史分析工具。支持实时采集、跨场用户分析、成员提醒投屏及 MCA Excel 场报导入。
 
 ## 项目缘起与自由定制
