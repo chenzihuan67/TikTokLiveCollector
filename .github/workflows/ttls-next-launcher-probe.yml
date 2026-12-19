@@ -22,3 +22,21 @@ jobs:
           & $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/out:$exe" "$source"
           if ($LASTEXITCODE -ne 0 -or !(Test-Path ttls-next-probe/TTLS.exe)) { throw 'Launcher compile failed' }
           Get-FileHash ttls-next-probe/TTLS.exe -Algorithm SHA256
+
+  synthetic-core:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Decode exact source-only CI bundle
+        shell: pwsh
+        run: |
+          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='8dcaa77c089f57e2f7d36554fc74272c2afe3093abea95dfc9ab31f6b9d8ae52'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci'); pathlib.Path('ttls-next-ci/work').mkdir(exist_ok=True)"
+      - name: Install probe-only test dependencies
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5 psutil==7.2.2 xlsxwriter==3.3.5
+      - name: Execute independent Windows core regressions
+        working-directory: ttls-next-ci
+        run: python -B -m unittest discover -s tests -v
