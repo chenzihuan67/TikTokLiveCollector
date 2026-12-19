@@ -34,7 +34,7 @@ jobs:
       - name: Decode exact source-only CI bundle
         shell: pwsh
         run: |
-          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='8dcaa77c089f57e2f7d36554fc74272c2afe3093abea95dfc9ab31f6b9d8ae52'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci'); pathlib.Path('ttls-next-ci/work').mkdir(exist_ok=True)"
+          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci-v2.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='c51483b96bdcc9b81479b295500685d98955cc0f8721eb331a508e245b935d7c'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci'); pathlib.Path('ttls-next-ci/work').mkdir(exist_ok=True)"
       - name: Install probe-only test dependencies
         run: python -m pip install --disable-pip-version-check openpyxl==3.1.5 psutil==7.2.2 xlsxwriter==3.3.5
       - name: Execute independent Windows core regressions
