@@ -34,12 +34,18 @@ jobs:
       - name: Decode exact source-only CI bundle
         shell: pwsh
         run: |
-          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci-v3.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='37a24dbde1496e9125955ab2a1169098894b6d4f8e4c646114aa389f0e01acbe'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci'); pathlib.Path('ttls-next-ci/work').mkdir(exist_ok=True)"
+          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci-v4.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='85bc600f08ae1e7fb87f5d0b7b343ecc07c82fb01b09bd6f351607031fcabfb0'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci'); pathlib.Path('ttls-next-ci/work').mkdir(exist_ok=True)"
       - name: Install probe-only test dependencies
-        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5 psutil==7.2.2 xlsxwriter==3.3.5
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5 psutil==7.2.2 xlsxwriter==3.3.5 playwright==1.62.0
       - name: Execute independent Windows core regressions
         working-directory: ttls-next-ci
         run: python -B -m unittest discover -s tests -v
+      - name: Exercise loopback application and actual Edge UI
+        working-directory: ttls-next-ci
+        run: |
+          python -B tests/http_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/ui_smoke.py
 
   isolated-runtime-stage:
     runs-on: windows-latest
@@ -52,7 +58,7 @@ jobs:
       - name: Decode approved-for-CI source snapshot only
         shell: pwsh
         run: |
-          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci-v3.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='37a24dbde1496e9125955ab2a1169098894b6d4f8e4c646114aa389f0e01acbe'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci')"
+          python -c "import base64,hashlib,pathlib,zipfile,io; b=base64.b64decode(pathlib.Path('ttls-next-probe/core-source-ci-v4.zip.b64').read_text()); assert hashlib.sha256(b).hexdigest()=='85bc600f08ae1e7fb87f5d0b7b343ecc07c82fb01b09bd6f351607031fcabfb0'; zipfile.ZipFile(io.BytesIO(b)).extractall('ttls-next-ci')"
       - name: Resolve and hash wheels then build isolated staging directory
         working-directory: ttls-next-ci
         run: python packaging/prepare_windows.py --work build-probe
@@ -63,3 +69,6 @@ jobs:
           if (!(Test-Path build-probe/stage/TTLS.exe)) { throw 'missing launcher' }
           if (!(Test-Path build-probe/stage/release-manifest.json)) { throw 'missing manifest' }
           (Get-ChildItem build-probe/stage -Recurse -File | Measure-Object Length -Sum).Sum
+      - name: Start actual embedded runtime and inherit a synthetic old path
+        working-directory: ttls-next-ci
+        run: python -B packaging/portable_smoke.py --stage build-probe/stage
