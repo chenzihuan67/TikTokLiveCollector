@@ -1,0 +1,21 @@
+name: TTLS independent launcher compilation probe (not a release)
+on:
+  push:
+    branches:
+      - dev/ttls-next-windows-launcher-probe-20261220
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile launcher with native Windows framework
+        shell: pwsh
+        run: |
+          $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (!(Test-Path $compiler)) { throw 'Windows compiler is unavailable' }
+          & $compiler /nologo /target:winexe /platform:x64 /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:ttls-next-probe/TTLS.exe ttls-next-probe/Launcher.cs
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path ttls-next-probe/TTLS.exe)) { throw 'Launcher compile failed' }
+          Get-FileHash ttls-next-probe/TTLS.exe -Algorithm SHA256
