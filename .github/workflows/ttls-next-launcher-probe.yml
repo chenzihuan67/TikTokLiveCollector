@@ -72,3 +72,26 @@ jobs:
       - name: Start actual embedded runtime and inherit a synthetic old path
         working-directory: ttls-next-ci
         run: python -B packaging/portable_smoke.py --stage build-probe/stage
+
+      - name: Prepare reusable public dependency runtime only (no app, private source, data, or installer)
+        working-directory: ttls-next-ci
+        shell: pwsh
+        run: |
+          $stage = 'build-probe/stage'
+          $out = 'build-probe/runtime-components'
+          New-Item -ItemType Directory -Path $out | Out-Null
+          foreach ($name in @('runtime','site','site-direct','TTLS.exe')) {
+            Copy-Item -LiteralPath (Join-Path $stage $name) -Destination $out -Recurse
+          }
+          New-Item -ItemType Directory -Path (Join-Path $out 'dependency-locks') | Out-Null
+          Copy-Item build-probe/core.lock,build-probe/direct.lock -Destination (Join-Path $out 'dependency-locks')
+          'Dependency runtime and previously public launcher only; no TTLS application. NOT AN INSTALLER.' | Set-Content (Join-Path $out 'NOT_AN_INSTALLER.txt')
+          python -c "import hashlib,json,pathlib; p=pathlib.Path('build-probe/runtime-components'); (p/'runtime-manifest.json').write_text(json.dumps({f.relative_to(p).as_posix():hashlib.file_digest(f.open('rb'),'sha256').hexdigest() for f in sorted(p.rglob('*')) if f.is_file()},indent=2))"
+      - name: Retain dependency runtime only for private local assembly
+        uses: actions/upload-artifact@v4
+        with:
+          name: ttls-windows-public-runtime-components-NOT-INSTALLER
+          path: ttls-next-ci/build-probe/runtime-components/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
